@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>Satzbuch</title>
 <meta name="theme-color" content="#1f56e8">
 <link rel="manifest" href="satzbuch.webmanifest">
@@ -23,7 +23,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111216);--card:light-dark(#f3f4f7,#1b1d23);--line:light-dark(#dfe2e8,#2c2f38);--ink:light-dark(#101114,#eef0f4);--mut:light-dark(#5d6270,#9aa0ad);--blue:#1f56e8;--blue2:light-dark(#e8eefe,#1a2747);--red:#e5322d;--yel:#ffc21a;--ok:light-dark(#dff5e6,#163323)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+html{height:100%;overscroll-behavior-y:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom));min-height:100%;min-height:100dvh;overscroll-behavior-y:none}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:30px;font-weight:800;margin:26px 0 12px}h3{font-size:22px;font-weight:600}
 .top{background:var(--blue);color:#fff;padding:calc(14px + env(safe-area-inset-top)) max(5vw,16px) 12px}
@@ -83,6 +84,7 @@ em[class^=k-]{font-style:normal;font-size:12px;font-weight:600;border-radius:6px
 .rir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}.rir span{grid-column:1/-1;font-size:13px;color:var(--mut)}
 .rir button{background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:6px 4px;font-size:14px}
 .rir small{font-weight:400;font-size:12px;color:var(--mut)}.rir button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.rir button[aria-pressed=true] small{color:#fff}
+.rir button[data-v="1.5"][aria-pressed=true]{background:#1aa45a;border-color:#1aa45a}.rir button[data-v="0"][aria-pressed=true]{background:var(--red);border-color:var(--red)}
 .kp .pos,.pos{color:#138a43}.kp .neg,.neg{color:var(--red)}.kp div>span:last-child{display:block;font-size:12px}
 .focus{border-left:6px solid var(--blue);margin-top:14px}.focus h3{margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips em{margin:0;font-size:14px;padding:2px 10px}
@@ -100,7 +102,9 @@ em[class^=k-]{font-style:normal;font-size:12px;font-weight:600;border-radius:6px
 .cbar b{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:12px}
 .goalline{position:absolute;left:0;right:0;border-top:2px dashed var(--red);pointer-events:none}
 .kraft{font-size:14px}.kraft td,.kraft th{padding:7px 4px}.kraft td:first-child{line-height:1.25}
-.heat{font-size:13px}.heat td,.heat th{padding:6px 4px}.heat td:first-child{white-space:nowrap}.hm{text-align:center;font-variant-numeric:tabular-nums;border-radius:4px}
+.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+#app{overflow-x:clip}
+.heat{font-size:12px;width:100%}.heat td,.heat th{padding:5px 3px}.heat td:first-child{line-height:1.2;max-width:7.5em}.heat th{font-weight:500;white-space:nowrap}.hm{text-align:center;font-variant-numeric:tabular-nums;border-radius:4px}
 .hm.ok{background:#1aa45a;color:#fff}.hm.lo{background:var(--blue2);color:var(--blue)}.hm.hi{background:var(--yel);color:#101114}.hm.z{color:var(--mut)}
 .rirbar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:10px 0 4px;font-size:12px;font-weight:600}.rirbar i{font-style:normal;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;color:#fff}
 .rirbar .l{background:var(--blue)}.rirbar .p{background:#1aa45a}.rirbar .x{background:var(--red)}
@@ -122,6 +126,11 @@ svg.fg{width:130px;height:112px;background:var(--bg);border-radius:12px;display:
 .ownimg{width:130px;height:112px;object-fit:cover;border-radius:12px;display:block}
 .filebtn{display:inline-flex;align-items:center;min-height:44px;border-radius:12px;padding:0 16px;font-weight:600;cursor:pointer}
 .bkr{border-left:6px solid var(--yel);margin-top:16px}
+.srir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;height:44px}
+.srir button{min-height:44px;height:44px;padding:0 1px;border-radius:9px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:11.5px}
+.srir small{font-weight:400;font-size:10px;color:var(--mut)}
+.srir button[data-v="1.5"][aria-pressed=true]{background:#1aa45a!important;border-color:#1aa45a!important}.srir button[data-v="0"][aria-pressed=true]{background:var(--red)!important;border-color:var(--red)!important}.srir button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.srir button[aria-pressed=true] small{color:#fff}
+.srh{margin:2px 0 4px 42px;font-size:12px;color:var(--mut)}
 .prbox{background:var(--yel);color:#101114}
 .tips{margin:8px 0 0;padding-left:20px}.tips li{margin:6px 0}.tips a{color:var(--blue)}
 .nexttr{border-left:6px solid var(--red)}.nexttr h3{margin:0}.nw{white-space:nowrap}
@@ -247,6 +256,13 @@ function recFor(x){
   const st1=isSec(x)?5:1,prevR=j=>(ss[j]||ss[ss.length-1]).r,nextR=j=>Math.min(hi,Math.max(lo,prevR(j)+st1)),sameR=j=>Math.min(hi,Math.max(lo,prevR(j)));
   const allTop=hi&&ws.length>=n&&ws.every(s=>s.r>=hi),below=lo&&ws.some(s=>s.r<lo);
   /* Langlebigkeit: Technik und Gelenke gehen vor Fortschritt */
+  /* Halte-Übungen (Plank): Steigerung über länger halten, nie über Gewicht. Bis 90 s, danach schwierigere Variante. */
+  if(isSec(x)){const CAP=90,same=j=>Math.max(lo,Math.min(CAP,prevR(j)));
+    if(L.e.tech)return mk(0,[...Array(n)].map((_,j)=>same(j)),'Letztes Mal Technik unsauber: gleiche Zeit, Becken bewusst eingerollt halten. Zieht es im Rücken, lieber kürzer halten.','tech');
+    if(rir===0)return mk(0,[...Array(n)].map((_,j)=>same(j)),'Letztes Mal am Limit: gleiche Zeit, dafür mit sauberer Spannung bis zur letzten Sekunde.','hold');
+    if(ss.every(s=>s.r>=CAP))return mk(0,Array(n).fill(CAP),`${CAP} Sek. geschafft – noch länger bringt kaum mehr. Mach es schwerer: Füße enger zusammen oder einen Arm leicht nach vorn strecken.`,'up');
+    const step=rir===3?10:5;
+    return mk(0,[...Array(n)].map((_,j)=>Math.min(CAP,Math.max(lo,prevR(j)+step))),allTop?`Überall ${hi}+ Sek. gehalten: nächstes Mal ${step} Sek. länger halten.`:`Je Satz ${step} Sek. länger halten als letztes Mal.`,'secs')}
   if(L.e.tech){const st=inc||2.5,nw=below&&W?Math.max(0,Math.round(W*0.9/st)*st):W;
     return mk(nw,[...Array(n)].map((_,j)=>sameR(j)),`Letztes Mal Technik unsauber oder es hat gezwickt: ${nw<W?'etwas leichter ('+fmt(nw)+' kg)':'gleiches Gewicht'}, langsam und kontrolliert. Wenn ein Gelenk schmerzt: weniger Gewicht oder Übung tauschen.`,'tech')}
   if(W===0||!inc&&!W){if(allTop&&rir!==0)return mk(0,Array(n).fill(hi),`Überall ${hi} saubere Wdh: Zeit für Zusatzgewicht (2,5 kg) und zurück auf ${lo} Wdh – oder Tempo verlangsamen (3 s ablassen).`,'up');
@@ -260,14 +276,14 @@ function recFor(x){
   if(rir===0)return mk(W,[...Array(n)].map((_,j)=>sameR(j)),'Letztes Mal am Limit: gleiches Gewicht und gleiche Wdh, aber mit 1–2 Wdh Reserve. Die Wdh steigen dann von selbst.','hold');
   return mk(W,[...Array(n)].map((_,j)=>rir===3?Math.min(hi,prevR(j)+2):nextR(j)),stall?`Seit 3 Einheiten kein Fortschritt mit ${fmt(W)} kg. Schlaf und Essen prüfen; heute bewusst 1 saubere Wdh mehr anpeilen.`:rir===3?'War leicht: gleiches Gewicht, 1–2 Wdh mehr – Technik bleibt sauber.':`Gleiches Gewicht, je Satz 1 saubere Wdh mehr (bis ${hi}).`,stall?'stall':'reps');
 }
-const KIND={up:'Steigern',down:'Leichter',hold:'Halten',reps:'Wdh +1',stall:'Stillstand',start:'Start',tech:'Technik'};
+const KIND={up:'Steigern',down:'Leichter',hold:'Halten',reps:'Wdh +1',secs:'Länger halten',stall:'Stillstand',start:'Start',tech:'Technik'};
 /* Aufwärmen für Grundübungen: 2 leichte Sätze, schont Gelenke */
 function warmTxt(e){if(cls(e.name).t!=='c'||!(e.tw>=20))return'';const st=/kurzhantel/i.test(e.eq||'')?2:2.5,r=p=>fmt(Math.max(st,Math.round(e.tw*p/st)*st));return `Aufwärmen: 10 × ${r(.5)} kg, dann 5 × ${r(.7)} kg`}
 const setsTxt=ss=>ss.map(s=>s.w?`${fmt(s.w)}×${fmt(s.r)}`:fmt(s.r)).join(' · ');
 /* Sekunden-Übungen (Plank): Texte der Vorschläge anpassen */
 const recForU=x=>{const R=recFor(x),sec=isSec(x),mat=/matte/i.test(x.eq||'')||figKey(x.name)==='deadbug';
   if(R.kind==='start'&&(mat||sec))R.note=sec?`Starte mit ${R.lo} Sek. – nur so lange halten, wie das Becken eingerollt bleibt.`:`Starte mit ${R.lo} Wdh, langsam und kontrolliert. Qualität vor Menge.`;
-  else if(R.kind==='up'&&(mat||sec))R.note=sec?`Überall ${R.hi} Sek. sauber gehalten: Zeit für eine schwierigere Variante (z. B. Füße enger zusammen) – und wieder mit ${R.lo} Sek. beginnen.`:`Überall ${R.hi} saubere Wdh: langsamer ausführen (3 s pro Strecken) oder eine leichte Hantel halten – und zurück auf ${R.lo} Wdh.`;
+  else if(R.kind==='up'&&mat&&!sec)R.note=`Überall ${R.hi} saubere Wdh: langsamer ausführen (3 s pro Strecken) oder eine leichte Hantel halten – und zurück auf ${R.lo} Wdh.`;
   else if(sec)R.note=R.note.replace('1 saubere Wdh mehr','5 Sekunden länger').replace(/Wdh/g,'Sek.');
   return R};
 
@@ -397,7 +413,7 @@ function focusTips(d){
   if(A.rir.length>=3&&lim/A.rir.length>=.5)T.push({t:'Letzte Woche viel am Limit. Heute bewusst 2 Wdh Reserve lassen – für den Muskel fast gleich wirksam, für Gelenke deutlich schonender.'});
   const techN=A.ws.reduce((a,w)=>a+w.ex.filter(e=>e.tech).length,0);if(techN)T.push({t:`Letzte Woche ${techN}× Technik unsauber oder Zwicken gemeldet. Diese Übungen heute leichter angehen und auf die Ausführung achten.`});
   const dl=deloadHint(d);if(dl)T.push({t:dl});
-  return{sum:[[c('up'),'steigern','k-up'],[c('reps'),'Wdh +1','k-reps'],[c('hold')+c('down'),'halten/leichter','k-down'],[c('start'),'neu','k-start']].filter(x=>x[0]),T};
+  return{sum:[[c('up'),'steigern','k-up'],[c('reps'),'Wdh +1','k-reps'],[c('secs'),'länger halten','k-reps'],[c('hold')+c('down'),'halten/leichter','k-down'],[c('start'),'neu','k-start']].filter(x=>x[0]),T};
 }
 /* Entlastungswoche: bei mehreren Stillständen oder nach 7+ Wochen am Stück */
 function deloadHint(d){const now=Date.now();let k=0;while(k<30&&weekStats(now-(k+1)*7*DAY,now-k*7*DAY+DAY).ws.length>=2)k++;
@@ -406,9 +422,10 @@ function deloadHint(d){const now=Date.now();let k=0;while(k<30&&weekStats(now-(k
   if(k>=7)return `Du trainierst seit ${k} Wochen am Stück regelmäßig – stark! Eine leichtere Woche (halbe Satzzahl, etwa 10 % weniger Gewicht) alle 6–8 Wochen schützt Gelenke und Sehnen.`;return''}
 function live(e){
   const ds=e.sets.filter(s=>s.d);if(!ds.length||!e.tr)return'';const r=ds.map(s=>num(s.r)),lo=e.tr,hi=e.th||lo,all=ds.length===e.sets.length;
-  const L=lastOf(e.name);let more='';if(L){const W=num(ds[0].w),prev=L.e.sets.slice(0,ds.length);if(prev.length===ds.length&&prev.every(s=>s.w===W)){const dd=r.reduce((a,b)=>a+b,0)-prev.reduce((a,s)=>a+s.r,0);if(dd>0)more=` Schon ${dd} Wdh mehr als letztes Mal.`}else if(W>topW(L.e))more=' Mehr Gewicht als letztes Mal.'}
-  if(r.some(v=>v<lo))return `<p class="live lowv">${ds.length}/${e.sets.length} Sätze · Ein Satz lag unter ${lo} Wdh – nächstes Mal gleiches Gewicht nochmal.${h(more)}</p>`;
-  if(all&&r.every(v=>v>=hi))return `<p class="live good">Ziel erreicht: überall ${hi}+ Wdh – nächstes Mal mehr Gewicht.${h(more)}</p>`;
+  const sec=isSec(e),U=UN(e),bw=!ds.some(s=>num(s.w)>0);
+  const L=lastOf(e.name);let more='';if(L){const W=num(ds[0].w),prev=L.e.sets.slice(0,ds.length);if(prev.length===ds.length&&prev.every(s=>s.w===W)){const dd=r.reduce((a,b)=>a+b,0)-prev.reduce((a,s)=>a+s.r,0);if(dd>0)more=sec?` Schon ${dd} Sek. länger als letztes Mal.`:` Schon ${dd} Wdh mehr als letztes Mal.`}else if(W>topW(L.e))more=' Mehr Gewicht als letztes Mal.'}
+  if(r.some(v=>v<lo))return `<p class="live lowv">${ds.length}/${e.sets.length} Sätze · Ein Satz lag unter ${lo} ${U} – nächstes Mal ${sec?'gleiche Zeit':bw?'gleiche Wdh-Zahl':'gleiches Gewicht'} nochmal.${h(more)}</p>`;
+  if(all&&r.every(v=>v>=hi))return `<p class="live good">Ziel erreicht: überall ${hi}+ ${U} – ${sec?'nächstes Mal 5 Sek. länger halten':bw?'nächstes Mal mehr Wdh oder langsamer ausführen':'nächstes Mal mehr Gewicht'}.${h(more)}</p>`;
   return `<p class="live">${ds.length}/${e.sets.length} Sätze im Zielbereich.${h(more)}${all?'':' Weiter so!'}</p>`;
 }
 function vSession(){
@@ -417,7 +434,7 @@ function vSession(){
   <section class="card focus"><h3>Heute im Fokus</h3>
   <div class="form"><span>Tagesform (Schlaf, Energie, Gelenke):</span>${[[3,'Top'],[2,'Normal'],[1,'Schlapp']].map(([v,l])=>`<button data-a="form" data-v="${v}" aria-pressed="${d.form===v}">${l}</button>`).join('')}</div>
   ${F.sum.length?`<div class="chips">${F.sum.map(([n,l,k])=>`<em class="${k}">${n}× ${l}</em>`).join('')}</div>`:''}
-  <ul class="tips">${F.T.map(x=>`<li>${h(x.t)}${x.i!=null?` <button class="ghost mini2" data-a="addSet" data-i="${x.i}">+1 Satz</button>`:''}${x.light?` <button class="ghost mini2" data-a="light">Heute leichter</button>`:''}</li>`).join('')}<li><b>Technik vor Gewicht:</b> kontrolliert ablassen (2–3 s), kein Schwung, nur so weit bewegen, wie es schmerzfrei geht.</li><li>Am Satzende sollten noch etwa 2 Wdh drin sein – nicht bis zum Versagen. Gib nach jeder Übung kurz an, wie es lief; daraus plant die App das nächste Training.</li></ul></section>
+  <ul class="tips">${F.T.map(x=>`<li>${h(x.t)}${x.i!=null?` <button class="ghost mini2" data-a="addSet" data-i="${x.i}">+1 Satz</button>`:''}${x.light?` <button class="ghost mini2" data-a="light">Heute leichter</button>`:''}</li>`).join('')}<li><b>Technik vor Gewicht:</b> kontrolliert ablassen (2–3 s), kein Schwung, nur so weit bewegen, wie es schmerzfrei geht.</li><li>Am Satzende sollten noch etwa 2 Wdh drin sein – nicht bis zum Versagen. Tippe nach jedem Satz kurz an, wie viel noch gegangen wäre; daraus plant die App das nächste Training.</li></ul></section>
   ${d.ex.map((e,i)=>{const L=lastOf(e.name),rs=restFor(e),H=hist(e.name);
   const best=H.length?Math.max(...H.map(x=>topW(x.e))):0,first=H.length?topW(H[H.length-1].e):0;
   return `<article class="card"><div class="exh"><input list="exlist" data-f="exname" data-i="${i}" value="${h(e.name)}" placeholder="Übungsname" aria-label="Übungsname"><button class="mini dang" data-a="rmEx" data-i="${i}" data-confirm="Weg?" aria-label="Übung entfernen">×</button></div>
@@ -431,7 +448,7 @@ function vSession(){
   ${e.sets.map((s,j)=>{const rv=num(s.r),q=s.d&&e.tr?(rv>=(e.th||e.tr)?' top':rv<e.tr?' under':''):'';return `<div class="srow${s.d?' done':''}${q}"><span class="n">${j+1}</span><input inputmode="decimal" data-f="w" data-i="${i}" data-j="${j}" value="${h(s.w)}" placeholder="${e.tw?fmt(e.tw):'kg'}" aria-label="Gewicht Satz ${j+1}"><input inputmode="numeric" data-f="r" data-i="${i}" data-j="${j}" value="${h(s.r)}" placeholder="${e.trs?h(e.trs[j]??''):''}" aria-label="Wiederholungen Satz ${j+1}"><button class="chk" data-a="chk" data-i="${i}" data-j="${j}" aria-label="Satz ${j+1} abhaken" aria-pressed="${!!s.d}">✓</button></div>`}).join('')}
   ${live(e)}
   <div class="row"><button class="ghost" data-a="addSet" data-i="${i}">+ Satz</button>${e.sets.length>1?`<button class="ghost" data-a="rmSet" data-i="${i}">− Satz</button>`:''}</div>
-  ${e.sets.some(s=>s.d)?`<div class="rir"><span>Wie lief die Übung? Wie viele Wdh wären im letzten Satz noch gegangen?</span>${[[3,'Leicht','3+ Wdh übrig'],[1.5,'Passend','1–2 übrig'],[0,'Am Limit','0 übrig']].map(([v,l,s])=>`<button data-a="rir" data-i="${i}" data-v="${v}" aria-pressed="${e.rir===v}">${l}<small>${s}</small></button>`).join('')}<button class="techb" data-a="tech" data-i="${i}" aria-pressed="${!!e.tech}">Technik unsauber oder Gelenk zwickt</button></div>`:''}</article>`}).join('')}
+  ${e.sets.some(s=>s.d)?`<div class="rir"><span>Letzter Satz: Wie viel ${isSec(e)?'Zeit':'Wdh'} wäre noch gegangen? Daraus plant die App das nächste Mal.</span>${(isSec(e)?[[3,'Leicht','15+ Sek. übrig'],[1.5,'Passend','5–10 Sek. übrig'],[0,'Am Limit','0 Sek. übrig']]:[[3,'Leicht','3+ Wdh übrig'],[1.5,'Passend','1–2 Wdh übrig'],[0,'Am Limit','0 Wdh übrig']]).map(([v,l,s])=>`<button data-a="rir" data-i="${i}" data-v="${v}" aria-pressed="${e.rir===v}">${l}<small>${s}</small></button>`).join('')}<button class="techb" data-a="tech" data-i="${i}" aria-pressed="${!!e.tech}">Technik unsauber oder Gelenk zwickt</button></div>`:''}</article>`}).join('')}
   <button class="ghost full" data-a="addEx">+ Übung hinzufügen</button>
   <div class="row"><label class="mut" for="restSel">Pausen</label><select id="restSel" data-f="rest" style="width:auto">${[0,60,90,120,150,180,240].map(s=>`<option value="${s}"${s==pref.rest?' selected':''}>${s?mmss(s)+' min fest':'Automatisch je Übung'}</option>`).join('')}</select></div>
   <div class="row"><button class="dang" data-a="cancel" data-confirm="Wirklich verwerfen?">Training verwerfen</button></div></div>`;
@@ -444,7 +461,9 @@ function startPlan(p){
   saveDraft();render();scrollTo(0,0);
 }
 function finish(){
-  const d=S.draft,ex=d.ex.map(e=>({name:e.name.trim()||'Übung',...(e.rir!=null?{rir:e.rir}:{}),...(e.tech?{tech:true}:{}),sets:e.sets.filter(s=>s.d).map(s=>({w:num(s.w),r:num(s.r)}))})).filter(e=>e.sets.length);
+  /* Bewertung pro Satz; für die Übung zählt der zuletzt bewertete Satz (der ist am nächsten am Limit) */
+  const d=S.draft,ex=d.ex.map(e=>{const ds=e.sets.filter(s=>s.d),rated=ds.filter(s=>s.rir!=null),er=rated.length?rated[rated.length-1].rir:e.rir;
+    return{name:e.name.trim()||'Übung',...(er!=null?{rir:er}:{}),...(e.tech?{tech:true}:{}),...(isSec(e)?{u:'s'}:{}),sets:ds.map(s=>({w:num(s.w),r:num(s.r),...(s.rir!=null?{rir:s.rir}:{})}))}}).filter(e=>e.sets.length);
   if(!ex.length){flash('Hake mindestens einen Satz ab.');return}
   const prs=ex.filter(e=>{const k=key(e.name),prev=S.workouts.flatMap(w=>w.ex.filter(x=>key(x.name)===k).flatMap(x=>x.sets.map(s=>s.w)));return prev.length&&Math.max(...e.sets.map(s=>s.w))>Math.max(...prev)}).map(e=>e.name);
   const w={id:d.id,t:d.start,end:Date.now(),plan:d.plan,ex,...(d.form?{form:d.form}:{}),...(d.light?{light:true}:{})};
@@ -541,7 +560,7 @@ function vStats(){
   <section class="card"><h3>Kraftentwicklung</h3><p class="mut">Geschätztes Maximum aus deinem besten Satz (Gewicht × Wdh, Epley-Formel) – so werden Einheiten mit unterschiedlichen Wdh vergleichbar. Bei Körpergewicht: Wdh. Realistisch sind anfangs 1–3 % pro Monat, später weniger.</p>
   <table class="kraft"><thead><tr><th>Übung</th><th class="r">Aktuell</th><th class="r">4 Wo.</th><th class="r">Start</th></tr></thead><tbody>${kr.map(x=>{const c=v=>v==null?'<span class="mut">–</span>':`<span class="${v>0?'pos':v<0?'neg':''}">${v>0?'+':''}${v} %</span>`;return `<tr><td>${h(x.n)}</td><td class="r">${fmt(Math.round(x.now1*10)/10)} ${x.bw?'Wdh':'kg'}</td><td class="r">${c(x.c4)}</td><td class="r">${c(x.cAll)}</td></tr>`}).join('')}</tbody></table></section>
   <section class="card"><h3>Sätze pro Muskel – letzte 6 Wochen</h3><p class="mut">Grün: 10–20 Sätze (ideal), blau: wenig, gelb: sehr viel. Hilfsmuskeln zählen halb.</p>
-  <div class="scroll"><table class="heat"><thead><tr><th>Muskel</th>${W6.map(w=>`<th class="r">${new Date(w.t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}</th>`).join('')}</tr></thead><tbody>${allMus.map(m=>`<tr><td>${h(m)}</td>${W6.map(w=>cell(m,w.mus[m]||0)).join('')}</tr>`).join('')}</tbody></table></div></section>
+  <div class="scroll"><table class="heat"><thead><tr><th>Muskel</th>${W6.map(w=>`<th class="r">${new Date(w.t).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'})}</th>`).join('')}</tr></thead><tbody>${allMus.map(m=>`<tr><td>${h(m)}</td>${W6.map(w=>cell(m,w.mus[m]||0)).join('')}</tr>`).join('')}</tbody></table></div></section>
   <section class="card"><h3>Anstrengung, Technik, Tagesform (4 Wochen)</h3>
   ${rr.length?`<div class="rirbar">${[['Leicht',rc[0],'l'],['Passend',rc[1],'p'],['Am Limit',rc[2],'x']].filter(x=>x[1]).map(([l,n,c])=>`<i class="${c}" style="flex:${n}">${l} ${Math.round(n/rr.length*100)} %</i>`).join('')}</div>
   <p class="mut">Ideal: überwiegend „Passend“ (1–2 Wdh Reserve). Viel „Leicht“ = Potenzial verschenkt, viel „Am Limit“ = mehr Gelenkbelastung bei kaum mehr Wirkung.</p>`:'<p class="mut">Noch keine Bewertungen. Gib nach jeder Übung an, wie schwer sie war.</p>'}
@@ -595,7 +614,7 @@ const ro=new ResizeObserver(draw);
 /* ---------- Woche: Analyse & nächstes Training ---------- */
 const DAY=864e5;
 function weekStats(from,to){const ws=S.workouts.filter(w=>w.t>=from&&w.t<to),mus={};let sets=0,vol=0;const rir=[];
-  ws.forEach(w=>w.ex.forEach(e=>{const n=e.sets.length,c=cls(e.name);sets+=n;vol+=e.sets.reduce((a,s)=>a+s.w*s.r,0);if(e.rir!=null)rir.push(e.rir);
+  ws.forEach(w=>w.ex.forEach(e=>{const n=e.sets.length,c=cls(e.name);sets+=n;vol+=isSec(e)?0:e.sets.reduce((a,s)=>a+s.w*s.r,0);const sr=e.sets.filter(s=>s.rir!=null);if(sr.length)sr.forEach(s=>rir.push(s.rir));else if(e.rir!=null)rir.push(e.rir);
     c.p.forEach(m=>mus[m]=(mus[m]||0)+n);c.s.forEach(m=>mus[m]=(mus[m]||0)+n/2)}));return{ws,mus,sets,vol,rir}}
 function trend(n,t){const H=hist(n),i=H.findIndex(h=>h.t===t),a=H[i],b=H[i+1];if(!a||!b)return null;
   const m=e=>topW(e)>0?Math.max(...e.sets.map(s=>s.w*(1+s.r/30))):Math.max(...e.sets.map(s=>s.r));const d=m(a.e)-m(b.e);return Math.abs(d)<0.5?0:d>0?1:-1}
@@ -692,6 +711,7 @@ document.addEventListener('click',ev=>{
       S={plans:freshPlans(),workouts:[],draft:null,body:[]};saveLocal();put('plans',{list:S.plans});rest.end=0;view='train';render();scrollTo(0,0);flash('Alles gelöscht – Split-Plan neu angelegt.');break;
     case 'tech':d.ex[i].tech=!d.ex[i].tech;saveDraft();render();break;
     case 'rir':{const v=+b.dataset.v;d.ex[i].rir=d.ex[i].rir===v?null:v;saveDraft();render();break}
+    case 'srir':{const v=+b.dataset.v,s=d.ex[i].sets[b.dataset.j];s.rir=s.rir===v?null:v;saveDraft();render();break}
     case 'sample':S.plans.push({id:nid(),name:'Beispiel: Ganzkörper',ex:[['Kniebeuge',3,8,40],['Bankdrücken',3,10,40],['Rudern am Kabel',3,10,35],['Schulterdrücken',3,10,12],['Beinbeuger',3,12,25]].map(([name,sets,reps,w])=>({name,sets,reps,w}))});savePlans();render();flash('Beispielplan angelegt – unter „Pläne“ anpassen.');break;
     case 'addX':S.plans[p].ex.push({name:'',sets:3,reps:10,w:''});savePlans();render();{const ins=document.querySelectorAll(`[data-f=xname][data-p="${p}"]`);ins[ins.length-1].focus()}break;
     case 'rmX':S.plans[p].ex.splice(x,1);savePlans();render();break;
@@ -735,7 +755,7 @@ function importTxt(txt){
   if(!o||!Array.isArray(o.workouts)||!Array.isArray(o.plans)){flash('Das ist keine gültige Sicherung.');return}
   const ids=new Set(S.workouts.map(w=>w.id)),pids=new Set(S.plans.map(p=>p.id)),pn=new Set(S.plans.map(p=>key(p.name)));let n=0;
   o.workouts.forEach(w=>{if(w&&w.id&&Array.isArray(w.ex)&&!ids.has(w.id)){S.workouts.push({id:String(w.id).replace(/[^\w.-]/g,''),t:+w.t||Date.now(),end:+w.end||0,plan:String(w.plan||'Training'),
-    ex:w.ex.map(e=>({name:String(e.name||'Übung'),...(e.rir!=null?{rir:num(e.rir)}:{}),...(e.tech?{tech:true}:{}),sets:(e.sets||[]).map(s=>({w:num(s.w),r:num(s.r)}))}))});n++}});
+    ex:w.ex.map(e=>({name:String(e.name||'Übung'),...(e.rir!=null?{rir:num(e.rir)}:{}),...(e.tech?{tech:true}:{}),...(e.u==='s'?{u:'s'}:{}),sets:(e.sets||[]).map(s=>({w:num(s.w),r:num(s.r),...(s.rir!=null?{rir:num(s.rir)}:{})}))}))});n++}});
   if(o.img&&typeof o.img==='object'){S.img=S.img||{};Object.entries(o.img).forEach(([k,v])=>{if(typeof v==='string'&&v.startsWith('data:image/')&&!S.img[k])S.img[k]=v})}
   if(Array.isArray(o.body)){const bt=new Set(S.body.map(x=>x.t));o.body.forEach(x=>{if(x&&+x.t&&!bt.has(+x.t)){const e={t:+x.t};Object.keys(BODY).forEach(k=>{if(num(x[k])>0)e[k]=num(x[k])});S.body.push(e)}});S.body.sort((a,b)=>a.t-b.t)}
   o.plans.forEach(p=>{if(p&&p.id&&Array.isArray(p.ex)&&!pids.has(p.id)&&!pn.has(key(p.name)))S.plans.push({id:String(p.id),name:String(p.name||''),...(p.note?{note:String(p.note)}:{}),ex:p.ex.map(x=>({name:String(x.name||''),eq:String(x.eq||''),sets:x.sets??'',reps:x.reps??'',w:x.w??''}))})});
@@ -753,6 +773,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
 /* Bildschirm bleibt während des Trainings an */
 let wl=null;async function keepAwake(){try{if(S.draft&&!wl&&navigator.wakeLock&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}else if(!S.draft&&wl){wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',keepAwake);setInterval(keepAwake,5000);
+/* iPhone: Nach dem Schließen der Tastatur bleibt die Ansicht manchmal verschoben und das Menü unten „schwebt“ – zurechtrücken */
+const vvFix=()=>setTimeout(()=>{if(!(document.activeElement&&document.activeElement.matches('input,textarea,select')))window.scrollTo(window.scrollX,window.scrollY)},80);
+document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('input,textarea,select'))vvFix()});
+if(window.visualViewport)visualViewport.addEventListener('resize',vvFix);
 if(location.hash==='#skizzen')view='gal';
 render();
 
