@@ -1,6 +1,6 @@
 /* Satzbuch – Service Worker: macht die App offline nutzbar.
    Bei einer neuen Version VERSION hochzählen, dann holt sich das Handy die neuen Dateien. */
-const VERSION = 'satzbuch-v16';
+const VERSION = 'satzbuch-v17';
 /* Eindeutige Dateinamen (satzbuch-…), damit sich Satzbuch und Ruhepol auf GitHub nie gegenseitig überschreiben. */
 const SHELL = ['./', './index.html', './satzbuch.webmanifest', './satzbuch-icon-192.png', './satzbuch-icon-512.png', './satzbuch-apple-touch-icon.png'];
 
