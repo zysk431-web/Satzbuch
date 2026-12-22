@@ -171,8 +171,11 @@ body.noscroll{overflow:hidden}.vby{margin:6px 0 0;font-size:12px;color:var(--mut
 .bars{display:grid;gap:8px;margin-top:10px}.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px}.bar b{text-align:right;font-variant-numeric:tabular-nums}
 .tr{position:relative;height:14px;border-radius:7px;background:var(--bg);overflow:hidden}.tr i{position:absolute;top:0;bottom:0;left:0}
 .band{background:var(--ok)}.fill{border-radius:7px;opacity:.9}.fill.ok{background:#1aa45a}.fill.lo{background:var(--blue)}.fill.hi{background:var(--yel)}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{background:none;border-radius:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--mut);padding:0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{background:none;border-radius:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;line-height:1.05;text-align:center;hyphens:manual;color:var(--mut);padding:0}
+.sq{margin:0 0 4px;font-weight:600;font-size:16px}.sm{margin:0;font-size:14px}.ssec{margin:22px 0 0;color:var(--mut);font-size:18px}
+.srowb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.srowb button{flex:1 1 130px}.srowb .stdone{flex:1 1 130px;margin:0}.stimer b{font-variant-numeric:tabular-nums}
+.plan i.sok{background:#1a8a4c}.sdone{outline:2px solid var(--blue);outline-offset:-2px}.ds{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1fa35a}
 .tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
 .tabs button[aria-current=page]{color:var(--blue)}
 #rest{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:10;width:min(680px,calc(100% - 24px));background:var(--red);color:#fff;border-radius:16px;padding:8px 10px 8px 16px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
@@ -194,7 +197,8 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <div id="toast" hidden role="status"></div>
 <datalist id="exlist"></datalist>
 <nav class="tabs">
-<button data-a="nav" data-v="train"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>Training</button>
+<button data-a="nav" data-v="train"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg><span>Kraft&shy;training</span></button>
+<button data-a="nav" data-v="stretch"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 9v5.5M12 9.5L6.5 14M12 9.5l5.500 4.500M12 14.500c-4 .5-8 2-8 4 0 2 5 2 8 .5 3 1.500 8 1.500 8-.5 0-2-4-3.500-8-4"/></svg><span>Dehnen</span></button>
 <button data-a="nav" data-v="plans"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg>Pläne</button>
 <button data-a="nav" data-v="week"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Woche</button>
 <button data-a="nav" data-v="hist"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Verlauf</button>
@@ -213,8 +217,9 @@ const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const key=s=>String(s||'').trim().toLowerCase();
 const dshort=t=>new Date(t).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
 const LK='satzbuch.v1';
-let S={plans:[],workouts:[],draft:null,body:[],img:{}};
-try{const o=JSON.parse(localStorage.getItem(LK)||'null');if(o)S={plans:o.plans||[],workouts:o.workouts||[],draft:o.draft||null,body:o.body||[],img:o.img||{}}}catch(e){}
+/* mob = gespeicherte Dehn-Einheiten {t,k:'d'|'m',n,of}, mdraft = laufende Dehn-Einheit */
+let S={plans:[],workouts:[],draft:null,body:[],img:{},mob:[],mdraft:null};
+try{const o=JSON.parse(localStorage.getItem(LK)||'null');if(o)S={plans:o.plans||[],workouts:o.workouts||[],draft:o.draft||null,body:o.body||[],img:o.img||{},mob:Array.isArray(o.mob)?o.mob:[],mdraft:o.mdraft&&(o.mdraft.k==='d'||o.mdraft.k==='m')?o.mdraft:null}}catch(e){}
 let pref={rest:0};try{Object.assign(pref,JSON.parse(localStorage.getItem(LK+'.pref2')||'{}'))}catch(e){}
 let view=S.draft?'train':'train',col=null,first=true,dt=0,pt=0,prog={name:'',m:'',bm:'kg'};
 const sortW=()=>S.workouts.sort((a,b)=>b.t-a.t);sortW();
@@ -636,7 +641,9 @@ function vidOpen(b){const box=b.closest('.howto'),id=b.dataset.vid,p=new URLSear
   box.classList.add('vopen');b.outerHTML=`<div class="vplayer"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${p}" title="Technik-Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button class="ghost mini2 vclose" data-vclose="1">Video schließen</button></div>`}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-vid],[data-vclose]');if(!b)return;ev.stopPropagation();
   if(b.dataset.vid){vidOpen(b);return}
-  const box=b.closest('.howto'),n=box&&box.dataset.n;if(box&&n){const t=document.createElement('div');t.innerHTML=howto(n);box.replaceWith(t.firstElementChild);figInit()}},true);
+  const box=b.closest('.howto'),n=box&&box.dataset.n;
+  if(box&&box.dataset.si!=null&&S.mdraft){const i=+box.dataset.si,t=document.createElement('div');t.innerHTML=sHow(STR[S.mdraft.k].ex[i],i);box.replaceWith(t.firstElementChild);return}
+  if(box&&n){const t=document.createElement('div');t.innerHTML=howto(n);box.replaceWith(t.firstElementChild);figInit()}},true);
 function howto(n){const k=figKey(n),im=imgFor(n),db=dbGet(n),c=(db&&db.t)||CUES[k],v=vidFor(n);
   if(v&&navigator.onLine)return `<div class="howto" data-n="${h(n)}">${vidPoster(n,v)}<div>${c?`<ol class="cues">${c.map(x=>`<li>${h(x)}</li>`).join('')}</ol>`:''}<p class="vby">Video: ${h(v.by)} · YouTube</p></div></div>`;
   if(!k&&!im)return `<div class="howto none"><label class="ghost mini2 filebtn">Bild hinzufügen<input type="file" accept="image/*" data-img="${h(n)}" hidden></label></div>`;
@@ -661,7 +668,7 @@ function vTrain(){
   `<div class="card empty"><h3>Noch kein Plan</h3><p class="mut">Pläne legst du im Reiter „Pläne“ an – danach startest du hier mit einem Tipp.</p><div class="row" style="justify-content:center"><button class="pri" data-a="nav" data-v="plans">Zu den Plänen</button></div></div>`}</div>`;
 }
 /* Hinweis auf eine neue Split-Version – steht im Reiter Pläne, weil er Pläne verändert */
-function splitBanner(){return `${S.plans.length&&splitMissing()&&!pref['splitNo'+SPLIT_V]?`<section class="card newsplit"><b>${oldSplit()?'Dein Split wurde angepasst':'Neu: Split 3×/Woche'}</b><p class="mut" style="margin:4px 0 8px">Tag 1 Brust + Rücken + Bauch · Tag 2 Beine + Bauch · Tag 3 Schultern + Arme. Neu an Tag 2: Bulgarische Kniebeugen statt Kniebeugen mit der Langhantel. Dein Verlauf bleibt erhalten${oldSplit()?' – eigene Änderungen an den Tag-Plänen werden ersetzt':''}.</p><div class="row"><button class="pri" data-a="tpl" data-v="split" data-m="replace">${oldSplit()?'Übernehmen':'Auf Split umstellen'}</button>${oldSplit()?'':'<button class="ghost" data-a="tpl" data-v="split" data-m="add">Zusätzlich einfügen</button>'}<button class="ghost" data-a="splitNo">Nein danke</button></div></section>`:''}`;
+function splitBanner(){return `${S.plans.length&&splitMissing()&&!pref['splitNo'+SPLIT_V]?`<section class="card newsplit"><b>${oldSplit()?'Dein 3-Tage-Plan wurde angepasst':'Neu: 3-Tage-Plan'}</b><p class="mut" style="margin:4px 0 8px">Tag 1 Brust + Rücken + Bauch · Tag 2 Beine + Bauch · Tag 3 Schultern + Arme. Neu an Tag 2: Bulgarische Kniebeugen statt Kniebeugen mit der Langhantel. Dein Verlauf bleibt erhalten${oldSplit()?' – eigene Änderungen an den Tag-Plänen werden ersetzt':''}.</p><div class="row"><button class="pri" data-a="tpl" data-v="split" data-m="replace">${oldSplit()?'Übernehmen':'Auf 3-Tage-Plan umstellen'}</button>${oldSplit()?'':'<button class="ghost" data-a="tpl" data-v="split" data-m="add">Zusätzlich einfügen</button>'}<button class="ghost" data-a="splitNo">Nein danke</button></div></section>`:''}`;
 }
 /* Mindest-Sätze pro Woche, ab denen die App nicht mehr mahnt (ideal 10–20); kleine Muskeln bekommen viel indirekte Arbeit */
 const SMALL=new Set(['Bauch','Waden','Hintere Schulter','Seitliche Schulter','Bizeps','Trizeps','Gesäß','Unterer Rücken']);
@@ -760,7 +767,7 @@ function vDone(){
 /* ---------- Pläne ---------- */
 function vPlans(){
   return `<div class="wrap"><h2>Deine Pläne</h2>${splitBanner()}
-  <p class="mut" style="margin:0 0 6px">Hier stellst du deine Pläne zusammen – mit „⇄ Tauschen“ oder „+ Übung“ aus über 100 Übungen. Im Reiter Training startest du sie nur noch.</p>
+  <p class="mut" style="margin:0 0 6px">Hier stellst du deine Pläne zusammen – mit „⇄ Tauschen“ oder „+ Übung“ aus über 100 Übungen. Im Reiter Krafttraining startest du sie nur noch.</p>
   ${S.plans.map((p,pi)=>`<section class="card"><input data-f="pname" data-p="${pi}" value="${h(p.name)}" placeholder="Name, z. B. Push-Tag" aria-label="Planname" style="font:600 22px 'Barlow Condensed',sans-serif">
   ${p.ex.map((x,xi)=>`<div class="pex"><div class="nm"><input list="exlist" data-f="xname" data-p="${pi}" data-x="${xi}" value="${h(x.name)}" placeholder="Übung" aria-label="Übung"><button class="mini swapb" data-a="swap" data-m="plan" data-p="${pi}" data-x="${xi}" aria-label="Übung tauschen">⇄ Tauschen</button><button class="mini dang" data-a="rmX" data-p="${pi}" data-x="${xi}" aria-label="Übung entfernen">×</button></div>
   <label class="ge">Gerät<input data-f="xe" data-p="${pi}" data-x="${xi}" value="${h(x.eq)}" placeholder="z. B. Kurzhanteln"></label><div class="mv"><button class="mini" data-a="mv" data-p="${pi}" data-x="${xi}" data-v="-1" aria-label="Nach oben">↑</button><button class="mini" data-a="mv" data-p="${pi}" data-x="${xi}" data-v="1" aria-label="Nach unten">↓</button></div><label>Sätze<input inputmode="numeric" data-f="xs" data-p="${pi}" data-x="${xi}" value="${h(x.sets)}"></label><label>Wdh<input placeholder="8-10" data-f="xr" data-p="${pi}" data-x="${xi}" value="${h(x.reps)}"></label><label>Start-kg<input inputmode="decimal" data-f="xw" data-p="${pi}" data-x="${xi}" value="${h(x.w)}"></label></div>`).join('')}
@@ -768,8 +775,8 @@ function vPlans(){
   <button class="pri full" data-a="newPlan">+ Neuer Plan</button>
   <button class="ghost full" data-a="nav" data-v="gal" style="margin-top:8px">Alle Übungsskizzen ansehen</button>
   <section class="card"><h3>Vorlagen</h3>
-  <p class="mut"><b>Split 3×/Woche</b> – Brust + Rücken + Bauch, Beine + Bauch, Schultern + Arme, mit deinen Übungen. Jeder große Muskel bekommt rund 10 Sätze pro Woche, mittlere Wdh-Bereiche, gelenkschonend.</p>
-  <div class="row"><button class="pri" data-a="tpl" data-v="split" data-m="replace" data-confirm="Alle Pläne ersetzen?">Pläne durch Split ersetzen</button><button class="ghost" data-a="tpl" data-v="split" data-m="add">Zusätzlich einfügen</button></div>
+  <p class="mut"><b>Dein ursprünglicher 3-Tage-Plan</b> – Brust + Rücken + Bauch, Beine + Bauch, Schultern + Arme, mit deinen Übungen. Jeder große Muskel bekommt rund 10 Sätze pro Woche, mittlere Wdh-Bereiche, gelenkschonend.</p>
+  <div class="row"><button class="pri" data-a="tpl" data-v="split" data-m="replace" data-confirm="Wirklich zurücksetzen?">Pläne auf Original zurücksetzen</button><button class="ghost" data-a="tpl" data-v="split" data-m="add">Zusätzlich einfügen</button></div>
   <p class="mut" style="margin-top:14px"><b>Ganzkörper A, B, C</b> – deine bisherigen Pläne aus MyFitCoach.</p>
   <div class="row"><button class="ghost" data-a="tpl" data-v="mfc" data-m="add">Einfügen</button></div>
   <p class="mut">Dein Verlauf und deine Statistik bleiben immer erhalten – Übungen mit gleichem Namen werden weitergezählt.</p></section>
@@ -779,26 +786,74 @@ function vPlans(){
   <div class="row"><button class="pri" data-a="share">Sicherung als Datei speichern</button><button class="ghost" data-a="export">Als Text kopieren</button></div>
   <div class="row"><label class="ghost filebtn">Sicherungsdatei laden<input type="file" id="impfile" accept=".json,application/json,text/plain" hidden></label><button class="ghost" data-a="import">Aus Textfeld importieren</button></div>
   <div class="row"><button class="dang" data-a="reset" data-confirm="Wirklich alles löschen?">Alles löschen und neu anfangen</button></div>
-  <p class="mut">Löscht alle Trainings, Körperwerte und eigenen Fotos und setzt die Pläne auf deinen Split (Tag 1, 2, 3) zurück. Das lässt sich nicht rückgängig machen – vorher ggf. eine Sicherung speichern.</p>
+  <p class="mut">Löscht alle Trainings, Körperwerte und eigenen Fotos und setzt die Pläne auf deinen ursprünglichen 3-Tage-Plan (Tag 1, 2, 3) zurück. Das lässt sich nicht rückgängig machen – vorher ggf. eine Sicherung speichern.</p>
   <textarea id="io" placeholder="Hier erscheint die Sicherung – oder füge eine ein." aria-label="Sicherung" style="margin-top:10px"></textarea></details></div>`;
 }
 
 /* ---------- Verlauf ---------- */
-/* ---------- Kalender: Krafttraining kommt automatisch aus deinen gespeicherten Trainings ---------- */
+/* ---------- Dehnen (aus deinem Rückenplan, 3-Tage-Rhythmus: Gym → Rad → Mobility) ----------
+   Täglich ca. 8 Min an Tag 1 und 2, am 3. Tag nur der Mobility-Tag (ca. 25 Min). Zählt nicht in Woche/Statistik. tm = Timer-Schritte */
+const T2=(s,a='links',b='rechts')=>[{s,l:a},{s,l:b}];
+const STR={
+ d:{n:'Täglich',dur:'ca. 8 Min',info:'Fokus: oberer Rücken, Hüfte und Knie. An Krafttraining- und Rad-Tagen.',ex:[
+  {n:'Katze-Kuh',q:'10 Wdh.',m:'Langsam, vor allem den oberen Rücken bewegen.',v:'2of247Kt0tU',b:'Muscle & Motion'},
+  {n:'BWS-Streckung auf der Faszienrolle',q:'3 Höhen × 5',m:'Rolle unter den Schulterblättern, Po am Boden, kein Hohlkreuz.',v:'uWIJ3TJJwbQ',b:'Next Level Physical Therapy'},
+  {n:'Hüftbeuger-Dehnung kniend',q:'1 Min/Seite',m:'Kissen unters Knie. Erst Po fest und Becken einrollen, dann leicht nach vorn.',v:'ktgtEWGhFd8',b:'Gerardi Performance',tm:T2(60)},
+  {n:'Waden an der Wand',q:'1 Min/Seite, Knie gestreckt',m:'Hintere Ferse bleibt unten, Knie gestreckt – der Wadenmuskel setzt hinten am Knie an.',v:'tUA4MO1kXV8',b:'The Running PTs',tm:T2(60)},
+  {n:'Open Book',q:'10/Seite',m:'Seitenlage, Knie bleiben aufeinander. Oberer Arm öffnet zur anderen Seite, Blick folgt.',v:'SKapoHxQxuk',b:'Evolution Physical Therapy'}]},
+ m:{n:'Mobility-Tag',dur:'ca. 25 Min',info:'Jeder 3. Tag, ohne die täglichen Übungen. Erst mobilisieren, dann kräftigen, zum Schluss dehnen.',ex:[
+  {sec:'Mobilisation · ca. 3 Min',n:'Hüftmobilisation 90/90',q:'6 Wechsel/Seite, je mind. 10 Sek. halten',m:'Rücken gerade, leicht vorneigen und halten. Zieht es im Knie, Beine weniger beugen.',v:'FM7-7-a0FLg',b:'RehabFix'},
+  {sec:'Kräftigung · ca. 12 Min',n:'Band Pull-Aparts',q:'2 × 15',m:'Arme gestreckt, Schulterblätter zusammen und nach unten – Schultern weg von den Ohren.',v:'SuvO4TBwSu4',b:'Movement Physio'},
+  {n:'Y-T in Bauchlage',q:'2 × 8 je Position',m:'Arme leicht anheben, Daumen zur Decke, 2 Sek. halten.',v:'3U_I4MgJ52Y',b:'Villanova Sports Performance'},
+  {n:'Dead Bug',q:'2 × 8/Seite',m:'Unterer Rücken bleibt auf der Matte. Gegengleich Arm und Bein strecken, ausatmen.',v:'fzVzaIWOZUQ',b:'Aizah Fit'},
+  {n:'Glute Bridge mit Miniband',q:'2 × 12',m:'Erst Becken einrollen, dann hoch, 2 Sek. halten. Knie leicht gegen das Band.',v:'dPGcYPlEAJ0',b:'AJ Zeglen'},
+  {n:'Side Plank',q:'2 × 30 Sek./Seite',m:'Erst auf den Knien. Ellbogen unter der Schulter, Hüfte hoch, Körper gerade.',v:'BFOyHDlY2UE',b:'PS Fit',tm:[{s:30,l:'links · Satz 1'},{s:30,l:'rechts · Satz 1'},{s:30,l:'links · Satz 2'},{s:30,l:'rechts · Satz 2'}]},
+  {sec:'Dehnen · ca. 10 Min',n:'Brustmuskel im Türrahmen',q:'1 Min/Seite',m:'Unterarm am Rahmen, Ellbogen auf Schulterhöhe, Körper nach vorn schieben.',v:'2-YOSN4X22c',b:'Fit Family Physical Therapy',tm:T2(60)},
+  {n:'Oberschenkelrückseite liegend, Band',q:'1 Min/Seite',m:'Bein gestreckt nach oben ziehen, Becken bleibt flach liegen.',v:'22r5RFrEMRQ',b:'Next Level Physical Therapy',tm:T2(60)},
+  {n:'Oberschenkelrückseite stehend, Ferse erhöht',q:'1 Min/Seite',m:'Ferse auf Stufe oder Stuhl, Zehen hoch. Rücken gerade, aus der Hüfte neigen.',v:'qQ26F282VRo',b:'Fit Family Physical Therapy',tm:T2(60)},
+  {n:'Liegende Rumpfrotation',q:'10/Seite im Wechsel, dann 30 Sek. Knie zur Brust',m:'Knie zusammen langsam zur Seite sinken lassen, 1–2 Sek. bleiben, dann zur anderen Seite. Schultern bleiben am Boden.',v:'_UafEQ-IyFo',b:'Fit Family Physical Therapy',tm:[{s:30,l:'Knie zur Brust'}]},
+  {n:'Chin Tucks mit Gummiband',q:'10 × 3 Sek.',m:'Band um den Hinterkopf, Enden vor dir festhalten. Kinn waagerecht nach hinten gegen das Band schieben (Doppelkinn), nicht nicken. Langsam nachgeben.',v:'PaoJ5y-1ybQ',b:'Dr. Christiana Marron'}]}};
+const stm={i:-1,end:0};
+const dayDiff=(a,b)=>Math.round((new Date(dkey(new Date(b))+'T12:00')-new Date(dkey(new Date(a))+'T12:00'))/864e5);
+function stretchDue(){const now=Date.now(),M=(S.mob||[]).filter(x=>x.k==='m'),lastM=M.length?M[M.length-1].t:0;
+  if(lastM)return dayDiff(lastM,now)>=3?'m':'d';const g=S.workouts[0];return g&&dayDiff(g.t,now)===2?'m':'d'}
+function sHow(ex,i){return `<div class="howto" data-si="${i}">${navigator.onLine?vidPoster(ex.n,{id:ex.v,by:ex.b}):''}<div><p class="sq">${h(ex.q)}</p><p class="sm">${h(ex.m)}</p>${navigator.onLine?`<p class="vby">Video: ${h(ex.b)} · YouTube</p>`:''}</div></div>`}
+function stBtn(i,ex){const md=S.mdraft,st=md.tm[i]||0,run=stm.i===i&&stm.end;if(!ex.tm)return'';
+  if(st>=ex.tm.length)return `<p class="mut stdone">Zeit erledigt ✓</p>`;const s=ex.tm[st];
+  return `<button class="${run?'pri':'ghost'} stimer" data-a="stim" data-i="${i}" id="stb${i}">${run?`⏹ <b id="stt">${mmss(Math.max(0,Math.ceil((stm.end-Date.now())/1000)))}</b> · ${h(s.l)}`:`▶ ${s.s%60?s.s+' Sek.':s.s/60+' Min'} · ${h(s.l)}`}</button>`}
+function vStretch(){const md=S.mdraft;
+  if(md){const R=STR[md.k],n=md.done.filter(Boolean).length;
+    return `<div class="wrap"><div class="shead"><div><h2>Dehnen · ${h(R.n)}</h2><span class="mut">${n}/${R.ex.length} erledigt · ${h(R.dur)}</span></div><button class="pri" data-a="mfin">Fertig</button></div>
+    ${R.ex.map((ex,i)=>`${ex.sec?`<h3 class="ssec">${h(ex.sec)}</h3>`:''}<article class="card${md.done[i]?' sdone':''}"><h3 class="exn">${i+1}. ${h(ex.n)}</h3>${sHow(ex,i)}
+    <div class="srowb">${stBtn(i,ex)}<button class="${md.done[i]?'pri':'ghost'} mchk" data-a="mchk" data-i="${i}" aria-pressed="${!!md.done[i]}">${md.done[i]?'✓ Erledigt':'Abhaken'}</button></div></article>`).join('')}
+    <div class="row"><button class="dang" data-a="mcancel" data-confirm="Wirklich verwerfen?">Dehnen verwerfen</button></div></div>`}
+  const due=stretchDue(),tk=dkey(new Date()),today=(S.mob||[]).filter(x=>dkey(new Date(x.t))===tk),last=(S.mob||[])[(S.mob||[]).length-1];
+  const card=k=>{const R=STR[k],nx=!today.length&&k===due,dn=today.some(x=>x.k===k);return `<button class="plan${nx?' next':''}" data-a="mstart" data-v="${k}">${nx?'<i>Heute dran</i>':dn?'<i class="sok">Heute erledigt ✓</i>':''}<b>${h(R.n)} · ${h(R.dur)}</b><span>${R.ex.length} Übungen · ${h(R.ex.map(x=>x.n).join(', '))}</span></button>`};
+  return `<div class="wrap"><h2>Dehnen</h2><p class="mut" style="margin:0 0 6px">Rhythmus: Krafttraining → Rad → Mobility. An Tag 1 und 2 das tägliche Dehnen, am 3. Tag nur der Mobility-Tag.</p>
+  ${last?`<p class="lastdone"><span class="mut">Zuletzt gedehnt</span><br><b>${h(STR[last.k].n)}</b> – ${h(dshort(last.t))}</p>`:''}
+  ${card(due)}${card(due==='m'?'d':'m')}</div>`}
+function stretchTick(){if(stm.i<0||!stm.end||!S.mdraft)return;const left=Math.ceil((stm.end-Date.now())/1000),el=$('#stt');
+  if(left>0){if(el)el.textContent=mmss(left);return}
+  const i=stm.i,ex=STR[S.mdraft.k].ex[i];stm.i=-1;stm.end=0;beep();S.mdraft.tm[i]=(S.mdraft.tm[i]||0)+1;
+  if(S.mdraft.tm[i]>=ex.tm.length){S.mdraft.done[i]=true;flash(ex.n+' erledigt ✓')}else flash('Zeit um – weiter mit: '+ex.tm[S.mdraft.tm[i]].l);
+  saveLocal();if(view==='stretch')render()}
+/* ---------- Kalender: Krafttraining kommt automatisch aus deinen gespeicherten Trainings, Dehnen aus deinen Dehn-Einheiten ---------- */
 const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 let cal={y:new Date().getFullYear(),m:new Date().getMonth(),sel:dkey(new Date())};
 function vCal(){const first=new Date(cal.y,cal.m,1),off=(first.getDay()+6)%7,dim=new Date(cal.y,cal.m+1,0).getDate(),today=dkey(new Date());
   const kraft={};S.workouts.forEach(w=>{const k=dkey(new Date(w.t));(kraft[k]=kraft[k]||[]).push(w)});
-  const mk=`${cal.y}-${String(cal.m+1).padStart(2,'0')}`,nK=Object.keys(kraft).filter(k=>k.startsWith(mk)).length;
+  const mob={};(S.mob||[]).forEach(x=>{const k=dkey(new Date(x.t));(mob[k]=mob[k]||[]).push(x)});
+  const mk=`${cal.y}-${String(cal.m+1).padStart(2,'0')}`,nK=Object.keys(kraft).filter(k=>k.startsWith(mk)).length,nM=Object.keys(mob).filter(k=>k.startsWith(mk)).length;
   let cells='';for(let i=0;i<off;i++)cells+='<span></span>';
   for(let d=1;d<=dim;d++){const k=`${mk}-${String(d).padStart(2,'0')}`,K=!!kraft[k],fut=k>today;
-    cells+=`<button class="cd${K?' k':''}${k===today?' t':''}${k===cal.sel?' s':''}" data-a="calD" data-d="${k}"${fut?' disabled':''} aria-label="${d}.${K?' Krafttraining':''}">${d}<i>${K?'<em class="dk"></em>':''}</i></button>`}
-  const sk=kraft[cal.sel]||[],sd=new Date(cal.sel+'T12:00');
+    cells+=`<button class="cd${K?' k':''}${k===today?' t':''}${k===cal.sel?' s':''}" data-a="calD" data-d="${k}"${fut?' disabled':''} aria-label="${d}.${K?' Krafttraining':''}${mob[k]?' Dehnen':''}">${d}<i>${K?'<em class="dk"></em>':''}${mob[k]?'<em class="ds"></em>':''}</i></button>`}
+  const sk=kraft[cal.sel]||[],sm=mob[cal.sel]||[],sd=new Date(cal.sel+'T12:00');
   return `<section class="card cal"><div class="calh"><button class="mini" data-a="calM" data-v="-1" aria-label="Vormonat">‹</button><b>${first.toLocaleDateString('de-DE',{month:'long',year:'numeric'})}</b><button class="mini" data-a="calM" data-v="1" aria-label="Nächster Monat">›</button></div>
   <div class="calg">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<small>${x}</small>`).join('')}${cells}</div>
-  <p class="calleg"><span><em class="dk"></em> Krafttraining in diesem Monat: ${nK}×</span></p>
+  <p class="calleg"><span><em class="dk"></em> Krafttraining ${nK}×</span><span><em class="ds"></em> Dehnen ${nM}×</span></p>
   <div class="calsel"><b>${sd.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</b>
-  <span class="mut">${sk.length?'Krafttraining: '+h(sk.map(w=>w.plan).join(', ')):'Kein Krafttraining'}</span></div></section>`}
+  <span class="mut">${sk.length?'Krafttraining: '+h(sk.map(w=>w.plan).join(', ')):'Kein Krafttraining'}</span>
+  <span class="mut">${sm.length?'Dehnen: '+h(sm.map(x=>`${STR[x.k].n} (${x.n}/${x.of} Übungen)`).join(', ')):'Kein Dehnen'}</span>${sm.length?`<div class="row"><button class="dang" data-a="rmMob" data-d="${cal.sel}" data-confirm="Wirklich löschen?">Dehnen löschen</button></div>`:''}</div></section>`}
 function vHist(){
   const cal0=`<div class="wrap"><h2>Verlauf</h2>${vCal()}`;
   if(!S.workouts.length)return cal0+`<div class="card empty"><h3>Noch keine Trainings</h3><p class="mut">Nach deinem ersten gespeicherten Training siehst du hier jede Einheit mit allen Sätzen.</p></div></div>`;
@@ -913,7 +968,7 @@ function vWeek(){
   const tips=[];
   if(!A.ws.length)tips.push('In den letzten 7 Tagen ist noch kein Training gespeichert. Sobald du trainierst, wertet die App jede Woche automatisch aus.');
   else{
-    if(A.ws.length<2)tips.push('Nur 1 Training in 7 Tagen. Dein Split braucht alle drei Tage (Tag 1, Tag 2, Tag 3) pro Woche, damit jeder Muskel genug Sätze bekommt.');
+    if(A.ws.length<2)tips.push('Nur 1 Training in 7 Tagen. Dein 3-Tage-Plan braucht alle drei Tage (Tag 1, Tag 2, Tag 3) pro Woche, damit jeder Muskel genug Sätze bekommt.');
     const prim=new Set(S.plans.flatMap(p=>p.ex.flatMap(x=>cls(x.name).p)));low.splice(0,low.length,...low.filter(m=>prim.has(m)));
     if(A.ws.length<2&&low.length){tips.push('Die Woche ist noch nicht vollständig. Nach einer ganzen Runde Tag 1, Tag 2, Tag 3 siehst du hier, welche Muskeln genug Sätze bekommen.');low.length=0}
     if(low.length)tips.push(`Wenig Sätze diese Woche: ${low.join(', ')}. Bis etwa 10–20 Sätze pro Woche bringt mehr auch spürbar mehr. Wenn dir ein Muskel wichtig ist, 2–4 Sätze mehr pro Woche einplanen.`);
@@ -942,8 +997,8 @@ function vWeek(){
   <li><b>Sätze pro Woche:</b> Mehr Sätze bringen mehr Muskelaufbau und Kraft, der Zusatznutzen wird aber kleiner. Hilfsmuskeln zählen halb. Quelle: <a href="https://sportrxiv.org/index.php/server/preprint/view/460">Pelland et al. 2024, Meta-Regression (Preprint)</a>.</li>
   <li><b>Nähe zum Limit:</b> Bis zum Versagen bringt für Muskelaufbau nur einen sehr kleinen Vorteil gegenüber 1–3 Wdh Reserve. Deshalb fragt die App nach „Leicht / Passend / Am Limit“. Quelle: <a href="https://pubmed.ncbi.nlm.nih.gov/36334240/">Refalo et al. 2023, Meta-Analyse</a>.</li>
   <li><b>Steigerung:</b> Erst die Wdh bis zum oberen Ende deines Bereichs steigern, dann das Gewicht erhöhen (+2,5 kg; Kurzhanteln +2 kg) und wieder unten im Bereich anfangen. Zweimal unter dem Bereich: etwa 10 % leichter.</li>
-  <li><b>Split (jeder Muskel 1× pro Woche):</b> Bei gleicher Satzzahl pro Woche macht es für den Muskelaufbau kaum einen Unterschied, ob ein Muskel 1× oder öfter trainiert wird – du kannst die Häufigkeit nach Vorliebe wählen. Quelle: <a href="https://pubmed.ncbi.nlm.nih.gov/30558493/">Schoenfeld et al. 2019, Meta-Analyse</a>. Ältere Daten sahen 2× pro Woche leicht vorne (<a href="https://pubmed.ncbi.nlm.nih.gov/27102172/">Schoenfeld et al. 2016</a>).</li>
-  <li><b>Sätze pro Einheit:</b> Pro Muskel und Training bringen mehr als etwa 11 Sätze (Hilfsmuskeln halb gezählt) kaum noch Zusatznutzen. Deshalb hat der Split pro Muskel rund 10 Sätze. Quelle: <a href="https://sportrxiv.org/index.php/server/preprint/view/537">Remmert et al. 2025 (Preprint)</a>.</li>
+  <li><b>3-Tage-Plan (jeder Muskel 1× pro Woche):</b> Bei gleicher Satzzahl pro Woche macht es für den Muskelaufbau kaum einen Unterschied, ob ein Muskel 1× oder öfter trainiert wird – du kannst die Häufigkeit nach Vorliebe wählen. Quelle: <a href="https://pubmed.ncbi.nlm.nih.gov/30558493/">Schoenfeld et al. 2019, Meta-Analyse</a>. Ältere Daten sahen 2× pro Woche leicht vorne (<a href="https://pubmed.ncbi.nlm.nih.gov/27102172/">Schoenfeld et al. 2016</a>).</li>
+  <li><b>Sätze pro Einheit:</b> Pro Muskel und Training bringen mehr als etwa 11 Sätze (Hilfsmuskeln halb gezählt) kaum noch Zusatznutzen. Deshalb hat dein 3-Tage-Plan pro Muskel rund 10 Sätze. Quelle: <a href="https://sportrxiv.org/index.php/server/preprint/view/537">Remmert et al. 2025 (Preprint)</a>.</li>
   <li><b>Gelenkschonend und langlebig:</b> Die Pläne nutzen mittlere Wdh-Bereiche (meist 10–12, bei kleinen Muskeln 12–15, bei Kreuzheben 8–10, weil die Technik bei sehr vielen Wdh eher nachlässt). Für Muskelaufbau sind mittlere und hohe Wdh-Zahlen ähnlich wirksam wie schwere, solange die Sätze nah genug ans Limit gehen. Quelle: <a href="https://pubmed.ncbi.nlm.nih.gov/28834797/">Schoenfeld et al. 2017, Meta-Analyse zu Belastungshöhen</a>. Gesteigert wird nur, wenn die Technik sauber war und noch Reserve da war. Grundübungen bekommen 2 Aufwärmsätze, und nach 6–8 Wochen am Stück schlägt die App eine leichtere Woche vor.</li>
   </ul><p class="mut">Das sind allgemeine Trainingsregeln, keine medizinische Beratung. Bei Schmerzen nicht steigern.</p></details></div>`;
 }
@@ -951,7 +1006,7 @@ function vWeek(){
 /* ---------- Render & Events ---------- */
 function render(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view?'page':'false'));
-  $('#app').innerHTML=view==='gal'?`<div class="wrap"><h2>Übungsskizzen</h2><p class="mut">Eigene Zeichnungen: Die Figur bewegt sich zwischen Start- und Endposition. Bei jeder Übung im Training kannst du stattdessen ein eigenes Foto hinterlegen.</p><div class="gal">${[...new Map(S.plans.flatMap(p=>p.ex).filter(x=>figKey(x.name)).map(x=>[figKey(x.name),x.name])).entries()].map(([k,n])=>`<div>${figSvg(k)}<b>${h(n)}</b></div>`).join('')}</div></div>`:view==='train'?vTrain():view==='plans'?vPlans():view==='hist'?vHist():view==='week'?vWeek():view==='done'?vDone():vStats();
+  $('#app').innerHTML=view==='gal'?`<div class="wrap"><h2>Übungsskizzen</h2><p class="mut">Eigene Zeichnungen: Die Figur bewegt sich zwischen Start- und Endposition. Bei jeder Übung im Training kannst du stattdessen ein eigenes Foto hinterlegen.</p><div class="gal">${[...new Map(S.plans.flatMap(p=>p.ex).filter(x=>figKey(x.name)).map(x=>[figKey(x.name),x.name])).entries()].map(([k,n])=>`<div>${figSvg(k)}<b>${h(n)}</b></div>`).join('')}</div></div>`:view==='train'?vTrain():view==='stretch'?vStretch():view==='plans'?vPlans():view==='hist'?vHist():view==='week'?vWeek():view==='done'?vDone():vStats();
   $('#exlist').innerHTML=names().map(n=>`<option value="${h(n)}">`).join('');
   ro.disconnect();['#chart','#bchart'].forEach(s=>{const c=$(s);if(c)ro.observe(c)});figInit();
   document.querySelectorAll('.stack').forEach(t=>{const hs=[...t.rows[0].cells].map(c=>c.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=hs[i]||''))});tick();
@@ -965,7 +1020,7 @@ function tick(){
   const r=$('#rest');if(!rest.end){r.hidden=true;return}const left=Math.ceil((rest.end-Date.now())/1000);
   if(left<=0){rest.end=0;r.hidden=true;beep();flash('Pause vorbei – nächster Satz!');return}r.hidden=false;$('#restT').textContent=mmss(left);
 }
-setInterval(tick,500);
+setInterval(tick,500);setInterval(stretchTick,250);
 
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,p=+b.dataset.p,x=+b.dataset.x;
@@ -987,14 +1042,14 @@ document.addEventListener('click',ev=>{
     case 'mfc':addMFC();break;
     case 'tpl':{const add=b.dataset.v==='split'?splitPlans():MFC.map(([name,ex])=>({id:nid(),name,ex:ex.map(([n,eq,r,w])=>({name:n,eq,sets:4,reps:r,w}))}));
       if(b.dataset.m==='replace')S.plans=add;else add.forEach(p=>{if(!S.plans.some(q=>key(q.name)===key(p.name)))S.plans.push(p)});
-      savePlans();render();flash(b.dataset.m==='replace'?'Umgestellt – Tag 1 ist als Nächstes dran.':'Pläne eingefügt.');break}
+      savePlans();render();flash(b.dataset.m==='replace'?'Erledigt – das sind jetzt deine Original-Pläne.':'Pläne eingefügt.');break}
     case 'splitNo':pref['splitNo'+SPLIT_V]=true;try{localStorage.setItem(LK+'.pref2',JSON.stringify(pref))}catch(e){}render();break;
     case 'form':{const v=+b.dataset.v;d.form=d.form===v?0:v;saveDraft();render();break}
     case 'light':d.light=true;d.ex.forEach(e=>{if(e.sets.length>2&&!e.sets[e.sets.length-1].d)e.sets.pop();
       if(e.kind==='up'){const L=lastOf(e.name);if(L){const W=topW(L.e);e.sets.forEach(s=>{if(!s.d)s.w=fmt(W)});e.tw=W;e.note='Heute leichter: Gewicht wie letztes Mal, nicht steigern.';e.kind='hold'}}});
       saveDraft();render();flash('Heute leichter: je Übung 1 Satz weniger, keine Steigerung.');break;
     case 'reset':S.workouts.forEach(w=>put('w-'+w.id,null));if(S.draft)gone.add(S.draft.id);put('draft',null);clearTimeout(dt);clearTimeout(pt);
-      S={plans:freshPlans(),workouts:[],draft:null,body:[],img:{}};saveLocal();put('plans',{list:S.plans});rest.end=0;view='train';render();scrollTo(0,0);flash('Alles gelöscht – Split-Plan neu angelegt.');break;
+      S={plans:freshPlans(),workouts:[],draft:null,body:[],img:{},mob:[],mdraft:null};saveLocal();put('plans',{list:S.plans});rest.end=0;view='train';render();scrollTo(0,0);flash('Alles gelöscht – 3-Tage-Plan neu angelegt.');break;
     case 'tech':d.ex[i].tech=!d.ex[i].tech;saveDraft();render();break;
     case 'rir':{const v=+b.dataset.v;d.ex[i].rir=d.ex[i].rir===v?null:v;saveDraft();render();break}
     case 'srir':{const v=+b.dataset.v,s=d.ex[i].sets[b.dataset.j];s.rir=s.rir===v?null:v;saveDraft();render();break}
@@ -1003,7 +1058,16 @@ document.addEventListener('click',ev=>{
     case 'swap':{const m=b.dataset.m;swOpen(m==='plan'?{m,p,x}:m==='draft'?{m,i}:{m});break}
     case 'rmX':S.plans[p].ex.splice(x,1);savePlans();render();break;
     case 'calM':{const dt2=new Date(cal.y,cal.m+ +b.dataset.v,1);cal.y=dt2.getFullYear();cal.m=dt2.getMonth();render();break}
-    case 'calD':cal.sel=b.dataset.d;render();break;    case 'mv':{const e=S.plans[p].ex,y=x+ +b.dataset.v;if(y<0||y>=e.length)break;[e[x],e[y]]=[e[y],e[x]];savePlans();render();break}
+    case 'calD':cal.sel=b.dataset.d;render();break;
+    /* Dehnen */
+    case 'mstart':{const k=b.dataset.v;S.mdraft={k,start:Date.now(),done:Array(STR[k].ex.length).fill(false),tm:[]};stm.i=-1;stm.end=0;saveLocal();render();scrollTo(0,0);break}
+    case 'mchk':S.mdraft.done[i]=!S.mdraft.done[i];saveLocal();render();break;
+    case 'stim':{unlock();const ex=STR[S.mdraft.k].ex[i],st=S.mdraft.tm[i]||0;if(stm.i===i&&stm.end){stm.i=-1;stm.end=0}else if(st<ex.tm.length){stm.i=i;stm.end=Date.now()+ex.tm[st].s*1000}render();break}
+    case 'mfin':{const n=S.mdraft.done.filter(Boolean).length;if(!n){flash('Hake mindestens eine Übung ab.');break}
+      S.mob=S.mob||[];S.mob.push({t:Date.now(),k:S.mdraft.k,n,of:S.mdraft.done.length});S.mdraft=null;stm.i=-1;stm.end=0;saveLocal();render();scrollTo(0,0);flash('Dehnen gespeichert – steht im Kalender.');break}
+    case 'rmMob':S.mob=(S.mob||[]).filter(y=>dkey(new Date(y.t))!==b.dataset.d);saveLocal();render();flash('Dehnen gelöscht.');break;
+    case 'mcancel':S.mdraft=null;stm.i=-1;stm.end=0;saveLocal();render();scrollTo(0,0);break;
+    case 'mv':{const e=S.plans[p].ex,y=x+ +b.dataset.v;if(y<0||y>=e.length)break;[e[x],e[y]]=[e[y],e[x]];savePlans();render();break}
     case 'rmPlan':S.plans.splice(p,1);savePlans();render();break;
     case 'rmW':S.workouts=S.workouts.filter(w=>w.id!==b.dataset.id);saveLocal();put('w-'+b.dataset.id,null);render();break;
     case 'met':prog.m=b.dataset.v;render();break;
@@ -1018,9 +1082,20 @@ document.addEventListener('click',ev=>{
     case 'import':importTxt($('#io').value);break;
   }
 });
+/* Geändertes Gewicht auf die folgenden Sätze übernehmen. Stopp bei einem abgehakten (d) oder selbst geänderten Satz (m).
+   Ist das Feld leer (alte Zahl gelöscht), bekommen die folgenden Sätze ihren Stand von vor der Eingabe zurück.
+   Felder direkt aktualisieren, damit die Tastatur offen bleibt. */
+let cwB=null;
+document.addEventListener('focusin',ev=>{const t=ev.target;if(t.dataset&&t.dataset.f==='w'&&S.draft)cwB={i:+t.dataset.i,j:+t.dataset.j,w:S.draft.ex[+t.dataset.i].sets.map(s=>s.w)}});
+/* Beim Antippen von kg oder Wdh die alte Zahl markieren – einfach drübertippen statt löschen. Zweimal, weil das iPhone den Cursor
+   nach dem Antippen noch einmal setzt; ein weiteres Tippen ins offene Feld setzt den Cursor wie gewohnt. */
+document.addEventListener('focusin',ev=>{const t=ev.target;if(!t.dataset||t.dataset.f!=='w'&&t.dataset.f!=='r')return;const v=t.value;
+  [0,80].forEach(ms=>setTimeout(()=>{if(document.activeElement===t&&t.value===v)try{t.setSelectionRange(0,v.length)}catch(e){}},ms))});
+function carryW(i,j,v){const ss=S.draft.ex[i].sets,has=v.trim()!=='';if(!cwB||cwB.i!==i||cwB.j!==j)cwB={i,j,w:ss.map(s=>s.w)};const old=cwB.w;ss[j].m=has;
+  for(let k=j+1;k<ss.length&&!ss[k].d&&!ss[k].m;k++){ss[k].w=has?v:old[k]??ss[k].w;const el=document.querySelector(`[data-f=w][data-i="${i}"][data-j="${k}"]`);if(el)el.value=ss[k].w}}
 document.addEventListener('input',ev=>{
   const t=ev.target,f=t.dataset.f;if(!f)return;const i=+t.dataset.i,p=+t.dataset.p,x=+t.dataset.x;
-  if(f==='w'||f==='r'){S.draft.ex[i].sets[t.dataset.j][f]=t.value;saveDraft()}
+  if(f==='w'||f==='r'){S.draft.ex[i].sets[t.dataset.j][f]=t.value;if(f==='w')carryW(i,+t.dataset.j,t.value);saveDraft()}
   else if(f==='exname'){S.draft.ex[i].name=t.value;saveDraft()}
   else if(f==='pname'){S.plans[p].name=t.value;savePlans()}
   else if(f==='xname'||f==='xs'||f==='xr'||f==='xw'||f==='xe'){S.plans[p].ex[x][{xname:'name',xs:'sets',xr:'reps',xw:'w',xe:'eq'}[f]]=t.value;savePlans()}
@@ -1031,7 +1106,7 @@ document.addEventListener('input',ev=>{
 /* ---------- Sicherung ---------- */
 function lastBk(){try{return +localStorage.getItem(LK+'.bk')||0}catch(e){return 0}}
 function markBk(){try{localStorage.setItem(LK+'.bk',String(Date.now()))}catch(e){}}
-function backupTxt(){return JSON.stringify({app:'satzbuch',v:2,saved:Date.now(),plans:S.plans,workouts:S.workouts,body:S.body,img:S.img})}
+function backupTxt(){return JSON.stringify({app:'satzbuch',v:2,saved:Date.now(),plans:S.plans,workouts:S.workouts,body:S.body,img:S.img,mob:S.mob||[]})}
 async function shareBackup(){
   const t=backupTxt(),d=new Date(),name=`satzbuch-sicherung-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   try{const f=new File([t],name,{type:'application/json'});
@@ -1046,6 +1121,7 @@ function importTxt(txt){
     ex:w.ex.map(e=>({name:String(e.name||'Übung'),...(e.rir!=null?{rir:num(e.rir)}:{}),...(e.tech?{tech:true}:{}),...(e.u==='s'?{u:'s'}:{}),sets:(e.sets||[]).map(s=>({w:num(s.w),r:num(s.r),...(s.rir!=null?{rir:num(s.rir)}:{})}))}))});n++}});
   if(o.img&&typeof o.img==='object'){S.img=S.img||{};Object.entries(o.img).forEach(([k,v])=>{if(typeof v==='string'&&v.startsWith('data:image/')&&!S.img[k])S.img[k]=v})}
   if(Array.isArray(o.body)){const bt=new Set(S.body.map(x=>x.t));o.body.forEach(x=>{if(x&&+x.t&&!bt.has(+x.t)){const e={t:+x.t};Object.keys(BODY).forEach(k=>{if(num(x[k])>0)e[k]=num(x[k])});S.body.push(e)}});S.body.sort((a,b)=>a.t-b.t)}
+  if(Array.isArray(o.mob)){S.mob=S.mob||[];const mt=new Set(S.mob.map(x=>x.t));o.mob.forEach(x=>{if(x&&+x.t&&(x.k==='d'||x.k==='m')&&!mt.has(+x.t))S.mob.push({t:+x.t,k:x.k,n:num(x.n),of:num(x.of)})});S.mob.sort((a,b)=>a.t-b.t)}
   o.plans.forEach(p=>{if(p&&p.id&&Array.isArray(p.ex)&&!pids.has(p.id)&&!pn.has(key(p.name)))S.plans.push({id:String(p.id),name:String(p.name||''),...(p.note?{note:String(p.note)}:{}),ex:p.ex.map(x=>({name:String(x.name||''),eq:String(x.eq||''),sets:x.sets??'',reps:x.reps??'',w:x.w??'',...(x.u==='s'?{u:'s'}:{})}))})});
   sortW();savePlans();render();flash(n+' Trainings importiert.');
 }
