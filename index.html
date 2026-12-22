@@ -57,6 +57,15 @@ textarea{min-height:110px;padding:10px;font-size:13px}
 .shead h2{margin:0;font-size:26px}#elapsed{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
 .exh{display:flex;gap:8px;align-items:center}.exh input{font:600 21px "Barlow Condensed",sans-serif;background:none;border-color:transparent;padding:0 4px}
 .exh input:focus{border-color:var(--line)}
+.exn{font:600 24px/1.1 "Barlow Condensed",sans-serif;margin:0 4px 4px}
+.calh{display:flex;justify-content:space-between;align-items:center}.calh b{font:600 22px "Barlow Condensed",sans-serif;text-transform:capitalize}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center}.calg small{color:var(--mut);font-size:12px}
+.cd{min-height:44px;padding:4px 0 2px;border-radius:10px;background:var(--bg);font-weight:600;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.cd i{display:flex;gap:3px;height:7px}.cd:disabled{opacity:.35;cursor:default}
+.cd.k{background:var(--blue2)}.cd.t{outline:2px solid var(--yel);outline-offset:-2px}.cd.s{box-shadow:inset 0 0 0 2px var(--blue)}
+.dk{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.calleg{display:flex;gap:16px;font-size:13px;color:var(--mut);margin:10px 0 0}.calleg span{display:flex;align-items:center;gap:6px}
+.calsel{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.calsel .mut{font-size:14px}
 .last{margin:2px 4px 8px;font-size:14px;color:var(--mut)}.hint{color:var(--blue);font-weight:600}
 .srow{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 56px;gap:8px;align-items:center;padding:4px 0}
 .srow.hd{font-size:13px;color:var(--mut);padding:0}.srow .n{text-align:center;font-weight:600;color:var(--mut)}
@@ -124,6 +133,31 @@ svg.fg{width:130px;height:112px;background:var(--bg);border-radius:12px;display:
 .fg .eqf{fill:var(--line)}.fg .eql{stroke:var(--mut);stroke-width:2}.fg .eqp{stroke:var(--line);stroke-width:8}
 .cues{margin:0;padding-left:18px}.cues li{margin:2px 0}
 .ownimg{width:130px;height:112px;object-fit:cover;border-radius:12px;display:block}
+.vposter{position:relative;width:130px;height:231px;padding:0;border-radius:12px;overflow:hidden;background:#000 center/cover no-repeat;display:grid;place-items:center;color:#fff}
+.vposter span{width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center;font-size:22px;padding-left:4px}
+.vposter small{position:absolute;left:8px;bottom:6px;font-size:12px;font-weight:600;text-shadow:0 1px 3px #000}
+.howto.vopen{display:block}.vplayer{margin:0 auto 10px;width:min(100%,calc(64vh * 9 / 16))}
+.vplayer iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:14px;background:#000}
+.vclose{margin-top:6px;width:100%}
+.swapb{font-size:14px;white-space:nowrap;color:var(--blue);border:1px solid var(--line);flex:0 0 auto;min-width:max-content!important;width:auto}
+.eqrow{display:flex;justify-content:space-between;align-items:center;gap:8px}.eqrow .eq{margin:0}
+.pex .nm{flex-wrap:wrap;justify-content:flex-end}.pex .nm input{flex:1 1 100%}
+#sheet{position:fixed;inset:0;z-index:12;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}#sheet[hidden]{display:none}
+.swbox{background:var(--bg);width:100%;max-width:720px;margin:0 auto;height:92vh;height:92dvh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);overflow:hidden}
+.swhead{padding:14px 16px 8px;border-bottom:1px solid var(--line)}.swhead .t{display:flex;justify-content:space-between;align-items:center;gap:8px}.swhead h3{font-size:26px;font-weight:800}
+.swchips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 4px}
+.swchips button{flex:0 0 auto;min-width:max-content;min-height:38px;border-radius:999px;border:1px solid var(--line);background:none;font-size:14px;padding:0 12px}
+.swchips button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.swinfo{font-size:13px;color:var(--mut);margin:6px 0 0;line-height:1.35}.swinfo b{color:var(--ink)}
+.swlist{overflow-y:auto;padding:6px 16px 28px;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.swi{border-radius:14px;background:var(--card);margin:8px 0}.swi.swcur{outline:2px solid var(--blue);outline-offset:-2px}
+.swrow{display:block;width:100%;text-align:left;background:none;padding:12px 14px;min-height:0;border-radius:14px}
+.swrow b{display:block;font:600 21px/1.15 "Barlow Condensed",sans-serif}
+.swrow span{display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px}
+.swrow em{font:600 12px Barlow,sans-serif;border-radius:6px;padding:1px 6px;vertical-align:2px}
+.j0{background:var(--ok);color:var(--ink)}.j2{background:var(--yel);color:#111}.jc{background:var(--blue);color:#fff}
+.swi .det{padding:0 14px 14px}.swi .det .pri{margin-top:6px}
+body.noscroll{overflow:hidden}.vby{margin:6px 0 0;font-size:12px;color:var(--mut)}
 .filebtn{display:inline-flex;align-items:center;min-height:44px;border-radius:12px;padding:0 16px;font-weight:600;cursor:pointer}
 .bkr{border-left:6px solid var(--yel);margin-top:16px}
 .srir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;height:44px}
@@ -213,7 +247,7 @@ const SPLIT=[
  ['Tag 3 · Schultern + Arme','Erst Schultern, dann Arme. Seitheben leicht und sauber, ohne Schwung. Bei Curls die Ellbogen ruhig am Körper lassen.',
   [['Schulterdrücken','Kurzhanteln',3,'10-12',''],['Seitheben','Kabelzug',4,'15-18','10'],['Seitheben vorgebeugt auf der Schrägbank','Kurzhanteln',2,'15-18','5'],['Face-Pulls','Kabelzug',4,'12-15','20'],['SZ-Curls','SZ-Stange',3,'10-12',''],['Hammer-Curls','Kurzhanteln',2,'10-12',''],['Trizepsdrücken am Kabel','Kabelzug',3,'10-12',''],['Trizepsstrecken über Kopf','Kabelzug',2,'10-12','']]]];
 const splitPlans=()=>SPLIT.map(([name,note,ex])=>({id:nid(),name,note,tv:SPLIT_V,ex:ex.map(([n,eq,sets,r,w,u])=>({name:n,eq,sets,reps:r,w,...(u?{u}:{})}))}));
-const isSec=x=>x&&(x.u==='s'||/plank|unterarmstütz/.test(key(x.name)));
+const isSec=x=>x&&(x.u==='s'||/plank|unterarmstütz/.test(key(x.name))||(typeof DB!=='undefined'&&(dbGet(x.name)||{}).u==='s'));
 const UN=x=>isSec(x)?'Sek.':'Wdh';
 const splitMissing=()=>!S.plans.some(p=>p.tv===SPLIT_V);
 const oldSplit=()=>S.plans.some(p=>/^tag \d/.test(key(p.name)));
@@ -239,9 +273,9 @@ const MAP=[
  [/bankdr|brustpresse|liegestütz|dips|chest/,['Brust'],['Trizeps'],'c'],
  [/rudern|row/,['Rücken'],['Bizeps','Hintere Schulter'],'c'],
  [/beinheb|crunch|plank|bauch|sit.?up/,['Bauch'],[],'i'],[/wade|calf/,['Waden'],[],'i']];
-const cls=n=>{const k=key(n);const m=MAP.find(([r])=>r.test(k));return m?{p:m[1],s:m[2],t:m[3]}:{p:[],s:[],t:'?'}};
+const cls=n=>{const d=dbGet(n);if(d&&(d.ps||d.p||d.k))return dbMus(d);const k=key(n);const m=MAP.find(([r])=>r.test(k));return m?{p:m[1],s:m[2],t:m[3]}:{p:[],s:[],t:'?'}};
 /* Pausen nach Singer et al. 2024: >60 s besser, über 90 s kaum Zusatznutzen; schwere Grundübungen länger, damit die Wdh-Zahl hält */
-const restFor=e=>{if(pref.rest)return pref.rest;const c=cls(e.name),lo=e.tr||rng(e.reps).lo;return c.t==='c'?(lo&&lo<=6?180:150):c.t==='i'?90:120};
+const restFor=e=>{if(pref.rest)return pref.rest;const d=dbGet(e.name);if(d&&d.ps)return d.ps;const c=cls(e.name),lo=e.tr||rng(e.reps).lo;return c.t==='c'?(lo&&lo<=6?180:150):c.t==='i'?90:120};
 const restWhy=e=>{const c=cls(e.name);return pref.rest?'feste Pause':c.t==='c'?'Grundübung':c.t==='i'?'Isolationsübung':'Standard'};
 const INC=eq=>/kurzhantel/i.test(eq)?2:/körper/i.test(eq)?0:2.5;
 function hist(n){const k=key(n);return S.workouts.filter(w=>w.ex.some(e=>key(e.name)===k)).map(w=>({t:w.t,e:w.ex.find(e=>key(e.name)===k)}))}
@@ -383,7 +417,229 @@ let figLast=0;function figLoop(ts){requestAnimationFrame(figLoop);if(RM.matches|
 requestAnimationFrame(figLoop);
 /* Eigenes Foto je Übung (verkleinert, bleibt auf dem Handy) */
 function imgFor(n){return S.img&&S.img[key(n)]}
-function howto(n){const k=figKey(n),im=imgFor(n),c=CUES[k];if(!k&&!im)return `<div class="howto none"><label class="ghost mini2 filebtn">Bild hinzufügen<input type="file" accept="image/*" data-img="${h(n)}" hidden></label></div>`;
+/* Technik-Shorts (YouTube, eingebettet – die App wird nicht verlassen). Meist Andrew Kwong (DeltaBolic), Physiotherapeut.
+   Reihenfolge wichtig: Spezielles vor Allgemeinem. Ohne Internet: Strichfigur als Ersatz. */
+const VIDS=[[/vorgebeugt|reverse|hintere/,'sIQNCJ6Xwsk','DeltaBolic'],[/dead.?bug/,'fzVzaIWOZUQ','Aizah Fit'],[/plank|unterarmstütz/,'XmUG9xI7l3M',"DrDom's Barbell Therapy"],
+ [/schrägbank|incline/,'8fXfwG4ftaQ','DeltaBolic'],[/bankdr|bench/,'_FkbD0FhgVE','DeltaBolic'],[/fliegende|cable.?fly/,'I-Ue34qLxc4','DeltaBolic'],
+ [/latz|pulldown/,'bNmvKpJSWKM','DeltaBolic'],[/rudern breit|breiter obergriff.*rud|rudern.*breit/,'p88Y69wWQz0','DeltaBolic'],[/rudern|row/,'qD1WZ5pSuvk','DeltaBolic'],
+ [/rumän|rdl/,'hu3jRvTc_po','DeltaBolic'],[/kreuzheb|deadlift/,'v-SrIcAp3vM','Summit Performance Club'],[/bulgar|split.?squat/,'or1frhkjBDc','DeltaBolic'],
+ [/beinbeug|leg.?curl/,'6eVuy_P5FR8','DeltaBolic'],[/beinstreck|leg.?ext/,'uM86QE59Tgc','DeltaBolic'],
+ [/schulterdr|shoulder.?press/,'k6tzKisR3NY','DeltaBolic'],[/seitheb|lateral/,'JlT2xB92lY8','DeltaBolic'],
+ [/face.?pull/,'ywQsaOTRjzM','DeltaBolic'],[/hammer/,'lmIo_gVE8T4','TylerPath'],[/sz.?curl|curl/,'54x2WF1_Suc','DeltaBolic'],
+ [/trizepsstreck|über.?kopf|overhead/,'NTk0Igxqcsk','DeltaBolic'],[/trizeps|pushdown/,'1FjkhpZsaxc','DeltaBolic']];
+/* ---------- Übungsdatenbank (zum Tauschen und Hinzufügen) ----------
+   Je Übung: n Name, g Muskelgruppen, e Gerät, r Wdh-Bereich, ps Pause (s), u 's' = Sekunden, j 0 gelenkschonend · 1 normal · 2 Technik anspruchsvoll,
+   w warum (kurz), t 3 Technik-Tipps, v YouTube-Short, b Kanal, p/s Muskeln für die Wochenanalyse, k c Grundübung / i Isolation.
+   Bei deinen bisherigen Übungen (gleicher Name) kommen Tipps und Video aus CUES/VIDS, der Verlauf läuft weiter. */
+/* Auswahl im Tauschen-Fenster: nur große Gruppen (Rücken ist Rücken, Beine sind Beine). Die feinen Gruppen unten bleiben für die Wochenanalyse. */
+const BIG=[
+ ['brust','Brust','Drücken und Fliegende ergänzen sich. Tief und kontrolliert ablassen – Dehnung unter Last baut etwas mehr Muskel auf (Pedrosa 2022, Maeo 2023).'],
+ ['ruecken','Rücken','Ziehen von oben (Latziehen, Klimmzüge) und Rudern ergänzen sich. Brust- oder bankgestütztes Rudern schont den unteren Rücken; Rückenstrecken hilft nachweislich bei Rückenschmerzen (Steele 2015).'],
+ ['schulter','Schultern','Seitheben ist die wichtigste Übung für breite Schultern; die vordere Schulter arbeitet beim Bankdrücken schon mit. Übungen für die hintere Schulter halten die Schultern gesund.'],
+ ['bizeps','Bizeps','Curls, bei denen der Bizeps unten gedehnt ist (Schrägbank, Bayesian, Scott), wirken laut neueren Studien besonders gut (Pedrosa 2023).'],
+ ['trizeps','Trizeps','Strecken über Kopf baute in einer Studie deutlich mehr Trizeps auf als Trizepsdrücken (Maeo 2023).'],
+ ['unterarm','Unterarme','Starke Griffkraft geht in großen Studien mit besserer Gesundheit im Alter einher (Leong 2015).'],
+ ['beine','Beine','Vorne: Kniebeuge-Variante plus Beinstrecken. Hinten: Rumänisches Kreuzheben und Beinbeugen – im Sitzen wirkt besser als im Liegen (Maeo 2021). Waden im Stehen trainieren (Kassiano 2023). Nordic Curls und Copenhagen Plank beugen Verletzungen vor.'],
+ ['bauch','Bauch','Stabilitätsübungen (Dead Bug, Plank, Pallof) schonen den Rücken; dazu höchstens 1 Übung mit Bewegung (Crunch).'],
+ ['mobil','Beweglichkeit','Vor dem Training oder an freien Tagen. 30–60 s pro Dehnung reichen – regelmäßig wirkt mehr als lang.']];
+const G2B={brust:'brust',lat:'ruecken',ruecken:'ruecken',unterruecken:'ruecken',schulter_v:'schulter',schulter_s:'schulter',schulter_h:'schulter',bizeps:'bizeps',trizeps:'trizeps',unterarm:'unterarm',
+ quad:'beine',beinbeuger:'beine',gesaess:'beine',adduktoren:'beine',waden:'beine',bauch:'bauch',mobil:'mobil'};
+const GROUPS=[
+ ['brust','Brust','Drücken und Fliegende ergänzen sich. Übungen mit Dehnung unter Last (tief und kontrolliert ablassen) bauen etwas mehr Muskel auf (Pedrosa 2022, Maeo 2023).'],
+ ['lat','Rücken breit (Lat)','Ziehen von oben. Ob breiter oder enger Griff, wirkt ähnlich – wichtig ist, die Ellbogen Richtung Hüfte zu ziehen.'],
+ ['ruecken','Rücken dick (Rudern)','Rudern trainiert mittleren Rücken und hintere Schulter. Brust- oder bankgestützt schont den unteren Rücken.'],
+ ['schulter_v','Schultern vorne','Die vordere Schulter arbeitet beim Bankdrücken schon viel mit – 1 Drückübung für die Schulter reicht meist.'],
+ ['schulter_s','Schultern seitlich','Seitheben ist die wichtigste Übung für breite Schultern. Am Kabel bleibt die Spannung auch unten erhalten.'],
+ ['schulter_h','Schultern hinten & Haltung','Gut für gesunde Schultern und aufrechte Haltung. Leichte Gewichte, saubere Bewegung.'],
+ ['bizeps','Bizeps','Curls, bei denen der Bizeps unten gedehnt ist (Schrägbank, Bayesian, Scott), wirken laut neueren Studien besonders gut (Pedrosa 2023).'],
+ ['trizeps','Trizeps','Strecken über Kopf baute in einer Studie deutlich mehr Trizeps auf als Trizepsdrücken (Maeo 2023).'],
+ ['unterarm','Unterarme & Griff','Starke Griffkraft geht in großen Studien mit besserer Gesundheit im Alter einher (Leong 2015).'],
+ ['quad','Oberschenkel vorne','Kniebeuge-Varianten plus Beinstrecken: Beinstrecken trainiert den Teil, den Kniebeugen kaum erreichen (Maeo 2021).'],
+ ['beinbeuger','Oberschenkel hinten','Beinbeugen im Sitzen baute mehr Muskel auf als im Liegen (Maeo 2021). Nordic Curls senken das Risiko für Zerrungen deutlich (van Dyk 2019).'],
+ ['gesaess','Po & Hüfte','Kniebeugen und Ausfallschritte trainieren den Po schon stark; Hip Thrusts und Abduktion ergänzen ihn.'],
+ ['adduktoren','Oberschenkel innen','Die Copenhagen Plank senkte Leistenverletzungen im Sport um rund 40 % (Harøy 2019).'],
+ ['waden','Waden','Wadenheben im Stehen (Knie gestreckt) baute mehr Muskel auf als im Sitzen (Kassiano 2023). Unten kurz in der Dehnung halten.'],
+ ['bauch','Bauch & Rumpf','Stabilitätsübungen (Dead Bug, Plank, Pallof) schonen den Rücken; dazu höchstens 1 Übung mit Bewegung (Crunch).'],
+ ['unterruecken','Unterer Rücken','Gezieltes Training der Rückenstrecker hilft nachweislich bei Rückenschmerzen (Steele 2015).'],
+ ['mobil','Beweglichkeit','Vor dem Training oder an freien Tagen. 30–60 s pro Dehnung reichen – regelmäßig wirkt mehr als lang.']];
+const GDEF={brust:[['Brust'],['Trizeps'],'c',150],lat:[['Rücken'],['Bizeps'],'c',120],ruecken:[['Rücken'],['Bizeps','Hintere Schulter'],'c',120],schulter_v:[['Seitliche Schulter'],['Trizeps'],'c',120],
+ schulter_s:[['Seitliche Schulter'],[],'i',75],schulter_h:[['Hintere Schulter'],[],'i',75],bizeps:[['Bizeps'],[],'i',90],trizeps:[['Trizeps'],[],'i',90],unterarm:[[],[],'i',60],
+ quad:[['Quadrizeps'],['Gesäß'],'c',150],beinbeuger:[['Beinbeuger'],[],'i',90],gesaess:[['Gesäß'],['Beinbeuger'],'c',120],adduktoren:[[],[],'i',60],waden:[['Waden'],[],'i',60],
+ bauch:[['Bauch'],[],'i',60],unterruecken:[['Unterer Rücken'],['Gesäß'],'i',90],mobil:[[],[],'i',30]};
+const X=(n,g,e,r,ps,j,w,t,v,b,o)=>({n,g:g.split(','),e,r,ps,j,w,t,v,b,...(o||{})});
+const DB=[
+ /* Brust */
+ X('Bankdrücken','brust','Langhantel','10-12',0,1,'Grundübung für die ganze Brust, gut steigerbar.'),
+ X('Schrägbankdrücken','brust,schulter_v','Kurzhanteln','10-12',0,0,'Betont die obere Brust; Kurzhanteln lassen die Schultern frei bewegen.'),
+ X('Fliegende am Kabel','brust','Kabelzug','12-15',0,0,'Spannung über den ganzen Weg, starke Dehnung – ideal nach dem Drücken.',null,null,null,{k:'i'}),
+ X('Kurzhantel-Bankdrücken','brust','Kurzhanteln','8-12',150,0,'Tiefere Dehnung als mit Langhantel, jede Seite arbeitet für sich.',['Schulterblätter zusammen und nach unten, Füße fest am Boden.','Hanteln tief bis neben die Brust ablassen, Ellbogen etwa 45° vom Körper.','Nach oben drücken, oben nicht zusammenschlagen.'],'mTaiQemkEpU','DeltaBolic'),
+ X('Brustpresse an der Maschine','brust','Maschine','10-12',120,0,'Sehr gelenkschonend und leicht zu lernen – gut, wenn die Schulter zwickt.',['Sitz so einstellen, dass die Griffe auf Höhe der unteren Brust sind.','Schulterblätter nach hinten ans Polster, Brust raus.','Kontrolliert zurück bis zur Dehnung, ohne die Schultern nach vorn zu schieben.'],'Qu7-ceCvq7w','DeltaBolic'),
+ X('Butterfly an der Maschine','brust','Maschine','12-15',90,0,'Isoliert die Brust ohne Trizeps; gute Alternative zu Fliegenden am Kabel.',['Griffe auf Brusthöhe, Ellbogen leicht gebeugt und fest.','Arme im Bogen vor der Brust zusammenführen, kurz drücken.','Langsam zurück bis zur leichten Dehnung.'],'a9vQ_hwIksU','DeltaBolic',{k:'i',s:[]}),
+ X('Dips','brust,trizeps','Körpergewicht','6-12',150,2,'Sehr wirksam für untere Brust und Trizeps, belastet aber die Schulter vorne.',['Oberkörper leicht nach vorn lehnen, Schultern unten lassen.','Nur so tief, wie es in der Schulter angenehm bleibt (etwa Oberarm waagerecht).','Kontrolliert hochdrücken, nicht federn.'],'133lrcsQKC8','DeltaBolic'),
+ X('Liegestütze','brust','Körpergewicht','10-20',90,0,'Überall machbar; bei gleicher Anstrengung ähnlich wirksam wie Bankdrücken (Kikuchi 2017).',['Hände etwas breiter als schulterbreit, Körper eine gerade Linie.','Ellbogen etwa 45° vom Körper, Brust bis knapp über den Boden.','Bauch und Po fest – die Hüfte hängt nicht durch.'],'EGShi0FcidE','DeltaBolic'),
+ X('Schrägbankdrücken an der Multipresse','brust,schulter_v','Multipresse','8-12',150,0,'Obere Brust mit fester Bahn – sicher schwer zu trainieren, ohne Partner.',['Bank auf 30–45°, Stange trifft die obere Brust.','Schulterblätter zurück und unten, Ellbogen leicht angelegt.','Kontrolliert ablassen, kurz Brust berühren, hochdrücken.'],'VXaBbUYMfIs','DeltaBolic'),
+ X('Fliegende am Kabel von unten','brust','Kabelzug','12-15',90,0,'Zug von unten nach oben betont die obere Brust.',['Rollen ganz unten, ein Schritt nach vorn, Brust raus.','Hände im Bogen nach oben vor die Brust führen, Ellbogen leicht gebeugt.','Langsam zurück, die Dehnung in der Brust spüren.'],'u5X5x1fw_SA','TylerPath',{k:'i',s:[]}),
+ /* Rücken breit */
+ X('Latziehen breiter Obergriff','lat','Kabelzug','10-12',0,0,'Grundübung für einen breiten Rücken.'),
+ X('Klimmzüge breiter Obergriff','lat','Körpergewicht','6-10',150,1,'Die klassische Rückenübung mit dem eigenen Körper.',['Griff etwas breiter als schulterbreit, aus dem ganz gestreckten Hang starten.','Erst Schultern nach unten ziehen, dann Ellbogen zur Hüfte.','Kinn über die Stange, langsam wieder ganz runter – kein Schwung.'],'eDP_OOhMTZ4','DeltaBolic'),
+ X('Klimmzüge an der Maschine (assistiert)','lat','Maschine','8-12',120,0,'Klimmzüge lernen und sauber trainieren – die Maschine nimmt Gewicht ab.',['Mit den Knien aufs Polster, Gegengewicht so wählen, dass 8–12 saubere Wdh gehen.','Brust raus, Ellbogen Richtung Hüfte ziehen.','Oben kurz halten, ganz kontrolliert in den gestreckten Hang zurück.'],'b3L_d3zACC0','TylerPath'),
+ X('Latziehen enger Griff','lat','Kabelzug','10-12',120,0,'Mehr Bewegungsweg als mit breitem Griff; sehr schulterfreundlich mit neutralem Griff.',['Enger oder V-Griff, Oberschenkel fest unter das Polster.','Leicht zurücklehnen, zur oberen Brust ziehen, Ellbogen nah am Körper.','Oben ganz strecken und den Lat dehnen lassen.'],'7Cjc_aXoQ_I','DeltaBolic'),
+ X('Einarmiges Latziehen am Kabel','lat','Kabelzug','10-15',90,0,'Jede Seite einzeln, großer Bewegungsweg, gut für Ungleichgewichte.',['Kniend oder sitzend, Griff etwas vor dem Körper.','Ellbogen zur Hüfte ziehen, nicht mit dem Oberkörper drehen.','Oben den Arm ganz lang werden lassen.'],'JdbyGCSQFZg','DeltaBolic'),
+ X('Lat-Pullover am Kabel','lat','Kabelzug','12-15',90,0,'Isoliert den Lat ohne Bizeps – gut als zweite Lat-Übung.',['Seil oder Stange, Arme fast gestreckt, Hüfte leicht gebeugt.','Hände im Bogen bis zu den Oberschenkeln ziehen.','Arme bleiben fast gestreckt, langsam zurück bis zur Dehnung.'],'hAMcfubonDc','DeltaBolic',{k:'i',s:[]}),
+ X('Kurzhantel-Pullover','lat,brust','Kurzhantel','10-12',90,1,'Starke Dehnung für Lat und Brust; mit leichtem Gewicht schulterschonend.',['Quer oder längs auf der Bank, Hantel mit beiden Händen über der Brust.','Mit leicht gebeugten Armen hinter den Kopf ablassen, bis es dehnt.','Rippen unten lassen, Hantel zurück über die Brust führen.'],'Datv2L6t3-4','DeltaBolic',{k:'i',s:[]}),
+ /* Rücken dick */
+ X('Rudern enger neutraler Griff','ruecken','Maschine','10-12',0,0,'Mittlerer Rücken und Lat, sehr rückenschonend an der Maschine.'),
+ X('Rudern breiter Obergriff','ruecken,schulter_h','Maschine','12-15',0,0,'Betont oberen Rücken und hintere Schulter.'),
+ X('Einarmiges Kurzhantelrudern','ruecken,lat','Kurzhantel','8-12',120,0,'Großer Bewegungsweg, eine Hand auf der Bank stützt den Rücken.',['Hand und Knie auf der Bank, Rücken gerade.','Hantel Richtung Hüfte ziehen, Ellbogen nah am Körper.','Unten den Arm lang werden lassen, ohne den Oberkörper zu drehen.'],'WkFX6_GxAs8','DeltaBolic'),
+ X('Brustgestütztes Kurzhantelrudern','ruecken','Kurzhanteln','10-12',120,0,'Brust liegt auf der Schrägbank – der untere Rücken bleibt komplett entlastet.',['Bauchlage auf der Schrägbank (etwa 30°), Hanteln hängen gerade nach unten.','Ellbogen nach hinten ziehen, Schulterblätter zusammen.','Langsam ablassen, Brust bleibt auf dem Polster.'],'2ByilQ4NaAs','DeltaBolic'),
+ X('Langhantelrudern vorgebeugt','ruecken,lat','Langhantel','8-10',150,2,'Sehr wirksam, fordert aber den unteren Rücken – Technik zuerst.',['Hüfte nach hinten, Oberkörper etwa 45° vorgebeugt, Rücken gerade.','Stange zum Bauchnabel ziehen, Ellbogen nach hinten.','Oberkörper bleibt ruhig, kein Schwung aus dem Rücken.'],'phVtqawIgbk','DeltaBolic'),
+ X('T-Bar-Rudern brustgestützt','ruecken','Maschine','8-12',120,0,'Schweres Rudern mit Brustpolster – schont den unteren Rücken.',['Brust fest ans Polster, Füße stabil.','Griffe Richtung Bauch ziehen, Schulterblätter zusammen.','Unten ganz strecken lassen, oben kurz halten.'],'-avLxYko1k0','TylerPath'),
+ X('Einarmiges Kabelrudern','ruecken,lat','Kabelzug','10-12',90,0,'Konstante Spannung, jede Seite einzeln.',['Aufrecht sitzen oder in Schrittstellung, Griff mit einer Hand.','Ellbogen eng zur Hüfte ziehen.','Vorn die Schulter leicht mitgehen lassen, ohne den Rücken zu runden.'],'exK_i2E_qik','Hazzytrainer'),
+ X('Shrugs mit Kurzhanteln','ruecken','Kurzhanteln','10-15',75,0,'Trainiert den oberen Trapez (Nacken).',['Aufrecht stehen, Hanteln seitlich, Arme gestreckt.','Schultern gerade nach oben zu den Ohren ziehen, nicht kreisen.','Oben kurz halten, langsam ganz nach unten.'],'VkZQsM7ZfsI','DeltaBolic',{k:'i',s:[]}),
+ /* Schultern vorne */
+ X('Schulterdrücken','schulter_v','Kurzhanteln','10-12',0,1,'Grundübung für die Schultern.'),
+ X('Schulterdrücken an der Maschine','schulter_v','Maschine','10-12',120,0,'Feste Bahn, leicht zu lernen und sicher schwer zu trainieren.',['Sitz so einstellen, dass die Griffe auf Schulterhöhe starten.','Rücken fest an die Lehne, Bauch anspannen.','Nach oben drücken, ohne die Ellbogen ganz durchzustrecken.'],'6v4nrRVySj0','DeltaBolic'),
+ X('Arnold Press','schulter_v,schulter_s','Kurzhanteln','10-12',120,1,'Drücken mit Drehung – trifft vordere und seitliche Schulter.',['Hanteln vor dem Gesicht, Handflächen zu dir.','Beim Hochdrücken die Hände nach außen drehen.','Langsam zurück in die Startposition drehen.'],'AjB-UXErljM','DeltaBolic'),
+ /* Schultern seitlich */
+ X('Seitheben','schulter_s','Kabelzug','15-18',0,0,'Die wichtigste Übung für breite Schultern.'),
+ X('Seitheben mit Kurzhanteln','schulter_s','Kurzhanteln','12-15',75,0,'Klassisch und überall machbar.',['Leicht vorgebeugt, Arme leicht gebeugt.','Seitlich bis Schulterhöhe heben, Ellbogen führen.','Schultern unten lassen, langsam ablassen.'],'lMYs7FY8os4','DeltaBolic'),
+ X('Seitheben an der Maschine','schulter_s','Maschine','15-20',60,0,'Sehr gleichmäßige Spannung, leicht sauber auszuführen.',['Sitz so einstellen, dass die Schulter mit dem Drehpunkt auf einer Höhe ist.','Mit den Ellbogen nach außen-oben drücken.','Oben kurz halten, langsam zurück.'],'-a8osFsiWlI','TylerPath'),
+ X('Y-Raise am Kabel','schulter_s,schulter_h','Kabelzug','12-15',60,0,'Seitliche Schulter mit etwas mehr Bewegung nach oben, schulterfreundlich.',['Kabel unten über Kreuz greifen, leicht vorgebeugt.','Arme schräg nach oben-außen in ein Y führen.','Schultern unten lassen, kontrolliert zurück.'],'LKn_CywqYaM','Nick Hannah'),
+ X('Aufrechtes Rudern am Kabel (breit)','schulter_s','Kabelzug','12-15',75,1,'Mit breitem Griff und nur bis Brusthöhe gut für die seitliche Schulter.',['Griff schulterbreit oder breiter, Stange nah am Körper.','Ellbogen führen, nur bis etwa Brust- oder Schulterhöhe ziehen.','Zwickt es in der Schulter, lieber Seitheben machen.'],'AWsGWt-VMl8','DeltaBolic',{k:'i',s:[]}),
+ /* Schultern hinten */
+ X('Seitheben vorgebeugt auf der Schrägbank','schulter_h','Kurzhanteln','15-18',0,0,'Hintere Schulter ohne Schwung, Brust liegt auf.'),
+ X('Face-Pulls','schulter_h,ruecken','Kabelzug','12-15',0,0,'Hintere Schulter und Rotatoren – gut für gesunde Schultern.'),
+ X('Reverse Butterfly','schulter_h','Maschine','12-20',60,0,'Isoliert die hintere Schulter sehr sauber.',['Brust ans Polster, Griffe auf Schulterhöhe.','Arme fast gestreckt im Bogen nach hinten führen.','Schulterblätter nicht zu stark zusammenziehen – die Arme arbeiten.'],'7tgx6QHB0-A','DeltaBolic'),
+ X('Reverse Fly am Kabel','schulter_h','Kabelzug','15-20',60,0,'Konstante Spannung für die hintere Schulter.',['Kabel auf Schulterhöhe über Kreuz greifen.','Arme im Bogen nach außen-hinten ziehen.','Langsam zurück, Schultern unten lassen.'],'FeERX9UwspY','DeltaBolic'),
+ X('Band Pull-Aparts','schulter_h','Widerstandsband','15-25',60,0,'Gute Aufwärmübung für Schultern und Haltung.',['Band schulterbreit vor der Brust, Arme gestreckt.','Band auseinanderziehen, bis es die Brust berührt.','Langsam zurück, Schultern bleiben unten.'],'SuvO4TBwSu4','Movement Physio'),
+ /* Bizeps */
+ X('SZ-Curls','bizeps','SZ-Stange','10-12',0,0,'Grundübung für den Bizeps, handgelenkfreundlich.'),
+ X('Hammer-Curls','bizeps,unterarm','Kurzhanteln','10-12',0,0,'Trifft auch den Oberarmmuskel und die Unterarme.'),
+ X('Schrägbank-Curls','bizeps','Kurzhanteln','10-12',90,0,'Bizeps startet gedehnt – besonders wirksam für den langen Kopf.',['Bank auf etwa 45°, Arme hängen hinter dem Körper.','Hanteln hochcurlen, Ellbogen bleiben hinten.','Ganz langsam ablassen, unten die Dehnung spüren.'],'uH3eBjuvhvI','DeltaBolic'),
+ X('Scott-Curls','bizeps','SZ-Stange oder Maschine','10-12',90,0,'Oberarm liegt auf, kein Schwung möglich; unten gedehnt.',['Achseln fest an das Polster, Oberarme liegen auf.','Hochcurlen, bis die Unterarme fast senkrecht sind.','Kontrolliert fast ganz strecken – nicht fallen lassen.'],'S4dDLfp3e8w','DeltaBolic'),
+ X('Bayesian Curls am Kabel','bizeps','Kabelzug','12-15',75,0,'Arm hinter dem Körper – der Bizeps arbeitet aus voller Dehnung.',['Rücken zum Kabel, Griff mit einer Hand, Schritt nach vorn.','Arm hinter dem Körper, Ellbogen ruhig, nach vorn hochcurlen.','Langsam zurück, bis der Bizeps gedehnt ist.'],'w3sXATQzGvc','DeltaBolic'),
+ X('Kabelcurls','bizeps','Kabelzug','12-15',75,0,'Gleichmäßige Spannung über den ganzen Weg.',['Kabel unten, Ellbogen fest neben dem Körper.','Ohne Schwung hochcurlen, oben kurz drücken.','Langsam ablassen, fast ganz strecken.'],'CrbTqNOlFgE','DeltaBolic'),
+ X('Kurzhantel-Curls','bizeps','Kurzhanteln','10-12',90,0,'Klassisch, jede Seite einzeln.',['Aufrecht stehen, Ellbogen am Körper.','Beim Hochcurlen die Handfläche nach oben drehen.','Langsam ablassen, kein Schwung aus dem Rücken.'],'MKWBV29S6c0','DeltaBolic'),
+ /* Trizeps */
+ X('Trizepsdrücken am Kabel','trizeps','Kabelzug','10-12',0,0,'Gelenkschonend, leicht zu lernen.'),
+ X('Trizepsstrecken über Kopf','trizeps','Kabelzug','10-12',0,0,'Dehnt den langen Trizepskopf – baute deutlich mehr Muskel auf als Drücken (Maeo 2023).'),
+ X('Kurzhantel-Trizepsstrecken über Kopf','trizeps','Kurzhantel','10-12',90,1,'Über-Kopf-Strecken ohne Kabel.',['Sitzend, Hantel mit beiden Händen hinter dem Kopf.','Ellbogen zeigen nach oben und bleiben nah am Kopf.','Nach oben strecken, langsam tief ablassen.'],'b_r_LW4HEcM','DeltaBolic'),
+ X('SZ-Stirndrücken','trizeps','SZ-Stange','10-12',90,1,'Sehr wirksam; Ellbogen mögen langsame, saubere Wdh.',['Rückenlage, Stange über der Brust, Arme leicht nach hinten geneigt.','Nur die Unterarme bewegen, Stange Richtung Stirn oder hinter den Kopf.','Kontrolliert strecken; zwickt der Ellbogen, Gewicht runter.'],'K3mFeNz4e3w','DeltaBolic'),
+ X('Enges Bankdrücken','trizeps,brust','Langhantel','8-10',150,1,'Schwere Drückübung mit Trizepsfokus.',['Griff etwa schulterbreit, nicht enger.','Ellbogen nah am Körper, Stange zur unteren Brust.','Kontrolliert hochdrücken.'],'xXd7sddHGa0','DeltaBolic',{p:['Trizeps'],s:['Brust'],k:'c'}),
+ X('Dips an der Maschine','trizeps','Maschine','10-12',90,0,'Dips mit Unterstützung – schonender für die Schulter.',['Aufrecht bleiben, Schultern unten.','Nach unten drücken, bis die Arme fast gestreckt sind.','Langsam hoch, nur so weit wie schmerzfrei.'],'Gf35oXkB0XQ','Colossus Fitness'),
+ X('Trizeps-Kickbacks','trizeps','Kabelzug oder Kurzhantel','12-15',60,0,'Volle Streckung, gut als Abschluss.',['Vorgebeugt, Oberarm parallel zum Boden und ruhig.','Unterarm nach hinten ganz strecken, kurz halten.','Langsam zurück, nur der Unterarm bewegt sich.'],'WhBxKbe1-NU','DeltaBolic'),
+ /* Unterarme */
+ X('Farmer\'s Walk','unterarm,bauch','Kurzhanteln','30-45',90,0,'Griff, Rumpf und Haltung in einem.',['Schwere Hanteln seitlich, aufrecht stehen, Schultern unten.','Kleine, ruhige Schritte, Blick nach vorn.','Rumpf fest, nicht zur Seite kippen.'],'zBcHLq1ODLM','Bay Gear Co.',{u:'s'}),
+ X('Handgelenk-Curls','unterarm','Kurzhanteln oder SZ-Stange','15-20',60,0,'Gezielt für die Unterarmbeuger.',['Unterarme auf der Bank oder den Oberschenkeln, Handflächen nach oben.','Nur das Handgelenk bewegen, Hantel hochrollen.','Langsam ablassen bis zur Dehnung.'],'Avvmae4hIMA','TylerPath'),
+ X('Reverse Curls','unterarm,bizeps','SZ-Stange','12-15',60,0,'Obergriff-Curls für Unterarme und Oberarmmuskel.',['Obergriff schulterbreit, Ellbogen am Körper.','Hochcurlen, Handgelenke gerade halten.','Langsam ablassen.'],'_0icSYP3PlE','TylerPath'),
+ X('Toter Hang','unterarm,mobil','Klimmzugstange','20-45',90,0,'Griffkraft und sanfte Dehnung für Schultern und Wirbelsäule.',['Schulterbreit greifen, Füße vom Boden lösen.','Locker hängen, Schultern dürfen leicht nach oben.','Ruhig atmen; bei Schulterschmerz abbrechen.'],'9eY15prKcUY','RedefineFit',{u:'s'}),
+ /* Oberschenkel vorne */
+ X('Bulgarische Kniebeugen (je Bein)','quad,gesaess','Kurzhanteln','8-12',0,1,'Jedes Bein einzeln, weniger Last für den Rücken.'),
+ X('Beinstrecken (einbeinig)','quad','Maschine','12-15',0,0,'Trainiert den Teil des Oberschenkels, den Kniebeugen kaum erreichen.'),
+ X('Kniebeugen','quad,gesaess','Langhantel','8-10',180,2,'Die stärkste Grundübung für die Beine – Technik zuerst.',['Stange auf dem oberen Rücken, Sicherheitsablagen im Rack einstellen.','Hüfte nach hinten-unten, Knie zeigen Richtung Fußspitzen.','So tief, wie es sauber geht, über die ganze Fußsohle hochdrücken.'],'dW3zj79xfrc','DeltaBolic'),
+ X('Beinpresse','quad,gesaess','Maschine','10-12',150,0,'Schwer und rückenschonend – sehr gut für Muskelaufbau.',['Füße schulterbreit mittig auf der Platte, Rücken fest ans Polster.','Tief ablassen, solange das Becken nicht abhebt.','Hochdrücken, Knie nicht ganz durchstrecken.'],'EotSw18oR9w','DeltaBolic'),
+ X('Hack-Squats enger Stand','quad','Maschine','10-12',150,0,'Viel Oberschenkel vorne bei geführter Bahn.',['Rücken und Schultern fest ans Polster.','Knie zeigen Richtung Fußspitzen, so tief wie schmerzfrei.','Unten nicht abfedern, über die ganze Fußsohle hochdrücken.'],'rzsfm43_9c0','DeltaBolic'),
+ X('Goblet Squat','quad,gesaess','Kurzhantel','10-12',120,0,'Leicht zu lernende Kniebeuge, der Oberkörper bleibt automatisch aufrecht.',['Hantel senkrecht vor der Brust halten.','Zwischen die Knie runtersetzen, Brust bleibt oben.','Über die ganze Fußsohle hochdrücken.'],'lRYBbchqxtI','SquatCouple'),
+ X('Ausfallschritte gehend','quad,gesaess','Kurzhanteln','10-12',120,1,'Beine und Po einzeln, dazu Gleichgewicht.',['Großer Schritt nach vorn, Oberkörper aufrecht.','Hinteres Knie fast bis zum Boden, vorderes Knie über dem Fuß.','Über die vordere Ferse hochdrücken und weitergehen.'],'mWnmd5ZVcFw','Summit Performance Club'),
+ X('Step-ups','quad,gesaess','Kurzhanteln + Box','10-12',90,0,'Alltagsnah und kniefreundlich.',['Ganzer Fuß auf die Box, Höhe etwa Kniehöhe.','Über das obere Bein hochdrücken, nicht vom unteren abstoßen.','Langsam wieder absteigen.'],'8q9LVgN2RD4','LISAFIITT'),
+ /* Oberschenkel hinten */
+ X('Rumänisches Kreuzheben','beinbeuger,gesaess,unterruecken','Kurzhanteln','10-12',0,1,'Beinrückseite unter Dehnung – sehr wirksam.',null,null,null,{p:['Beinbeuger','Gesäß'],s:['Unterer Rücken'],k:'c'}),
+ X('Beinbeugen im Liegen (einbeinig)','beinbeuger','Maschine','10-12',0,0,'Isoliert die Beinrückseite.'),
+ X('Beinbeugen im Sitzen','beinbeuger','Maschine','10-12',90,0,'Baute mehr Muskel auf als im Liegen, weil der Muskel gedehnt arbeitet (Maeo 2021).',['Rolle knapp über der Ferse, Oberschenkelpolster fest.','Oberkörper leicht nach vorn lehnen – das dehnt die Beinrückseite.','Langsam zurück, nicht fallen lassen.'],'xdbEG3xGLI8','DeltaBolic'),
+ X('Nordic Curls','beinbeuger','Körpergewicht','4-8',120,2,'Senkt das Risiko für Zerrungen der Beinrückseite deutlich (van Dyk 2019).',['Kniend, Fersen fest fixieren (Partner oder Polster).','Körper als gerade Linie ganz langsam nach vorn ablassen.','Mit den Händen abfangen und abstoßen; anfangs nur ein Stück runter.'],'GzxNzNRy9T0','The Fit Physios'),
+ X('Einbeiniges Rumänisches Kreuzheben','beinbeuger,gesaess','Kurzhantel','8-12',90,1,'Beinrückseite und Po einzeln, dazu Gleichgewicht.',['Auf einem Bein, Knie leicht gebeugt, Hantel in der Gegenhand.','Hüfte nach hinten, freies Bein streckt sich nach hinten.','Rücken gerade, Hüfte bleibt gerade (nicht aufdrehen).'],'R_fJ6H3FlVw','Summit Performance Club',{p:['Beinbeuger','Gesäß'],s:[],k:'c'}),
+ /* Po & Hüfte */
+ X('Kreuzheben','gesaess,quad,unterruecken','Hex-Bar','8-10',0,1,'Ganzkörper-Grundübung; Hex-Bar schont den Rücken.'),
+ X('Hip Thrust','gesaess','Langhantel oder Maschine','8-12',120,0,'Starke Po-Übung ohne Last auf der Wirbelsäule.',['Schultern an der Bank, Stange mit Polster auf der Hüfte.','Hüfte hochdrücken, bis der Körper eine Linie ist, Kinn zur Brust.','Oben Po anspannen, kein Hohlkreuz.'],'CvuVYMFd11g','DeltaBolic'),
+ X('Glute Bridge','gesaess','Körpergewicht oder Langhantel','12-15',90,0,'Einfacher Einstieg in Po-Training, auch zu Hause.',['Rückenlage, Füße hüftbreit nah am Po.','Becken leicht einrollen, Hüfte hochdrücken.','Oben 1–2 s halten, langsam ab.'],'3YYkYHp9FZA','Maya Lennick'),
+ X('Kabel-Kickbacks','gesaess','Kabelzug','12-15',60,0,'Isoliert den großen Po-Muskel.',['Manschette am Fuß, leicht vorgebeugt festhalten.','Bein nach hinten-oben führen, ohne ins Hohlkreuz zu gehen.','Kontrolliert zurück.'],'CyJtnoZRxPw','DeltaBolic',{k:'i',s:[]}),
+ X('Abduktoren-Maschine','gesaess','Maschine','15-20',60,0,'Seitlicher Po (Gluteus medius) – wichtig für stabile Knie und Hüfte.',['Aufrecht oder leicht nach vorn gelehnt sitzen.','Beine nach außen drücken, kurz halten.','Langsam zurück, Gewicht nicht aufschlagen lassen.'],'0XmcbGVSD4g','TylerPath',{k:'i',s:[]}),
+ /* Oberschenkel innen */
+ X('Adduktoren-Maschine','adduktoren','Maschine','12-15',60,0,'Innenseite der Oberschenkel, unterstützt Kniebeugen.',['Aufrecht sitzen, Polster an der Knie-Innenseite.','Beine kontrolliert zusammendrücken.','Langsam öffnen bis zur leichten Dehnung.'],'fwpMYCWdUNY','Colossus Fitness'),
+ X('Copenhagen Plank (je Seite)','adduktoren,bauch','Bank','15-30',60,1,'Senkte Leistenverletzungen um rund 40 % (Harøy 2019).',['Seitstütz, oberes Bein liegt auf der Bank (anfangs Knie, später Fuß).','Hüfte heben, Körper eine Linie.','Halten und ruhig atmen; anfangs kurze Zeiten.'],'kXTHTV6--Bo','Movement Physio',{u:'s'}),
+ X('Sumo-Kniebeuge mit Kurzhantel','adduktoren,quad,gesaess','Kurzhantel','10-12',90,0,'Breiter Stand trifft mehr Innenseite und Po.',['Füße weit auseinander, Fußspitzen nach außen.','Hantel hängt zwischen den Beinen, Brust bleibt oben.','Tief runter, Knie zeigen über die Füße, hochdrücken.'],'lQLy8unq9L8','DeltaBolic',{p:['Quadrizeps','Gesäß'],s:[],k:'c'}),
+ /* Waden */
+ X('Wadenheben stehend','waden','Maschine oder Multipresse','10-15',60,0,'Baute mehr Wadenmuskel auf als sitzend (Kassiano 2023).',['Fußballen auf der Kante, Knie gestreckt.','Unten 1–2 s in der Dehnung halten.','Ganz hoch auf die Zehen, kontrolliert runter.'],'n-5T_oYc1oU','Luke Selway'),
+ X('Wadenheben sitzend','waden','Maschine','15-20',60,0,'Trifft vor allem den tieferen Wadenmuskel (Soleus).',['Polster auf den Oberschenkeln, Fußballen auf der Kante.','Unten tief dehnen, kurz halten.','Ganz hoch drücken, langsam ab.'],'60XGTGOjdXA','TylerPath'),
+ X('Wadenheben an der Beinpresse','waden','Maschine','12-15',60,0,'Bequeme Variante mit großem Bewegungsweg.',['Nur die Fußballen auf dem unteren Rand der Platte, Knie fast gestreckt.','Platte mit den Zehen wegdrücken.','Langsam zurück in die Dehnung.'],'-pktcXXJo7A','Luke Selway'),
+ X('Einbeiniges Wadenheben','waden','Kurzhantel + Stufe','10-15',60,0,'Überall machbar, jede Seite einzeln.',['Auf einer Stufe, an der Wand festhalten, Hantel in der freien Hand.','Tief in die Dehnung, kurz halten.','Ganz auf die Zehen, langsam ab.'],'wdOkFomQNp8','DeltaBolic'),
+ /* Bauch & Rumpf */
+ X('Dead Bug (je Seite)','bauch','Matte','8-12',0,0,'Rumpfstabilität gegen Hohlkreuz.'),
+ X('Plank mit eingerolltem Becken','bauch','Matte','20-40',0,0,'Stärker als normaler Plank, gegen Hohlkreuz.',null,null,null,{u:'s'}),
+ X('Kabel-Crunch','bauch','Kabelzug','10-15',60,0,'Bauch mit Gewicht – gut steigerbar.',['Kniend, Seil neben dem Kopf.','Rippen Richtung Becken einrollen, Hüfte bleibt still.','Langsam aufrollen bis zur Dehnung.'],'K2m0jj6RfYg','DeltaBolic'),
+ X('Knieheben hängend','bauch','Klimmzugstange','10-15',90,1,'Unterer Bauch, dazu Griffkraft.',['Ruhig hängen, nicht schwingen.','Knie hoch und das Becken einrollen.','Langsam ablassen.'],'UqmbxvOgnX4','ScottHermanFitness'),
+ X('Pallof Press (je Seite)','bauch','Kabelzug oder Band','10-12',60,0,'Anti-Rotation: stärkt den Rumpf, ohne die Wirbelsäule zu beugen.',['Seitlich zum Kabel, Griff vor der Brust.','Arme gerade nach vorn strecken, nicht mitdrehen lassen.','2 s halten, zurück zur Brust.'],'aqh6L6s3ZhI','Colossus Fitness'),
+ X('Ab-Wheel Rollout','bauch','Bauchroller','8-12',90,2,'Sehr fordernd für den ganzen Rumpf.',['Auf den Knien, Rolle unter den Schultern.','Langsam nach vorn rollen, Becken eingerollt, kein Hohlkreuz.','Nur so weit, wie der Rücken gerade bleibt, zurückziehen.'],'XWJmFD_AdbM','Jeremy Ethier'),
+ X('Seitstütz (je Seite)','bauch','Matte','20-40',60,0,'Seitlicher Rumpf, sehr rückenfreundlich (McGill).',['Ellbogen unter der Schulter, Körper eine Linie.','Hüfte hochhalten, nicht absinken lassen.','Ruhig atmen; leichter mit gebeugten Knien.'],'BFOyHDlY2UE','PS Fit',{u:'s'}),
+ X('Bird Dog (je Seite)','bauch,unterruecken','Matte','8-12',60,0,'Rückenfreundliche Rumpfübung, gut bei Rückenproblemen.',['Vierfüßlerstand, Rücken gerade.','Gegenüberliegenden Arm und Bein lang strecken, 2 s halten.','Becken bleibt gerade, nicht kippen.'],'CQAn9win0L4','Fitrash'),
+ X('Reverse Crunch','bauch','Matte','10-15',60,0,'Unterer Bauch, rollt das Becken ein.',['Rückenlage, Knie 90° gebeugt.','Becken einrollen und leicht vom Boden heben.','Langsam ablegen, nicht mit Schwung.'],'8E4nGnNKLgI','Claire DeFitt'),
+ X('Suitcase Carry (je Seite)','bauch,unterarm','Kurzhantel','30-45',60,0,'Eine Hantel tragen – der Rumpf hält gegen das Kippen.',['Schwere Hantel in einer Hand, aufrecht stehen.','Ruhig gehen, nicht zur Hantelseite kippen.','Schultern gerade, Seite wechseln.'],'iTjwbts8Djw','Shane Gore Physio',{u:'s'}),
+ /* Unterer Rücken */
+ X('Rückenstrecken 45°','unterruecken,gesaess','Hyperextension-Bank','12-15',90,0,'Stärkt Rückenstrecker und Po; mit rundem Rücken mehr Po.',['Polster knapp unter der Hüfte, Füße fest.','Kontrolliert nach unten beugen.','Hoch bis der Körper eine Linie ist – nicht überstrecken.'],'8rXdAAwm8Rs','DeltaBolic'),
+ /* Beweglichkeit */
+ X('Hüftbeuger-Dehnung im Knien (je Seite)','mobil','Matte','30-45',30,0,'Gegen Hohlkreuz und lange Sitzzeiten.',['Halbkniend, hinteres Knie auf der Matte.','Po anspannen und das Becken einrollen – dann leicht nach vorn schieben.','Dehnung vorne an der Hüfte halten, ruhig atmen.'],'ktgtEWGhFd8','Gerardi Performance',{u:'s'}),
+ X('Couch Stretch (je Seite)','mobil','Wand oder Bank','30-60',30,1,'Starke Dehnung für Hüftbeuger und vorderen Oberschenkel.',['Knie an der Wand, Fuß hinten hoch an der Wand.','Vorderes Bein aufstellen, Po anspannen.','Oberkörper langsam aufrichten, nur so weit wie angenehm.'],'B3rOeBLqlF4','The Musculoskeletal Clinic',{u:'s'}),
+ X('Open Book (je Seite)','mobil','Matte','8-10',30,0,'Beweglichkeit der Brustwirbelsäule.',['Seitenlage, Knie 90° gebeugt, Arme gestreckt vor dir.','Oberen Arm im Bogen nach hinten öffnen, Blick folgt.','Knie bleiben zusammen, langsam zurück.'],'SKapoHxQxuk','Evolution Physical Therapy'),
+ X('Katze-Kuh','mobil','Matte','10',30,0,'Sanfte Mobilisation der ganzen Wirbelsäule.',['Vierfüßlerstand.','Rücken rund machen (Katze), dann sanft durchhängen lassen (Kuh).','Langsam im Atemrhythmus bewegen.'],'2of247Kt0tU','Muscle & Motion'),
+ X('World\'s Greatest Stretch (je Seite)','mobil','Matte','5',30,0,'Hüfte, Beinrückseite und Brustwirbelsäule in einer Übung – ideales Aufwärmen.',['Großer Ausfallschritt, Hände innen neben dem vorderen Fuß.','Ellbogen Richtung Boden, dann Arm nach oben aufdrehen.','Hüfte nach hinten, vorderes Bein strecken; Seite wechseln.'],'OCXMbIzYJTQ','Evolution Physical Therapy'),
+ X('90/90 Hüftrotation','mobil','Matte','8',30,0,'Innen- und Außenrotation der Hüfte.',['Sitzen, beide Knie 90° gebeugt zur Seite.','Knie langsam auf die andere Seite drehen.','Oberkörper aufrecht, ruhig weiteratmen.'],'FM7-7-a0FLg','RehabFix'),
+ X('Wall Slides','mobil,schulter_h','Wand','10-12',30,0,'Schulterbeweglichkeit und Haltung.',['Rücken und Unterarme an der Wand.','Arme langsam nach oben schieben, Kontakt halten.','Schultern unten lassen, zurückführen.'],'OtgQDv7u1TM','T Nation'),
+ X('Tiefe Hocke halten','mobil','Körpergewicht','30-60',30,0,'Hüfte, Knöchel und Rücken – gut für tiefere Kniebeugen.',['Füße schulterbreit, tief in die Hocke.','Fersen bleiben am Boden, Brust aufrecht (Halt an einer Stange erlaubt).','Ruhig atmen und leicht hin- und herwippen.'],'LPa3LKlQ7eU','The Mobility Mentor',{u:'s'}),
+ X('Knie zur Wand (Sprunggelenk)','mobil','Wand','10',30,0,'Mehr Beweglichkeit im Sprunggelenk – hilft bei Kniebeugen.',['Fuß eine Handbreit vor der Wand.','Knie Richtung Wand schieben, Ferse bleibt am Boden.','Langsam zurück; Abstand steigern.'],'-DncYklqUrM','Physio')];
+const dbGet=n=>{const k=key(n);return DB.find(d=>key(d.n)===k)||null};
+const dbMus=d=>{const G=GDEF[d.g[0]];return{p:d.p||G[0],s:d.s||G[1],t:d.k||G[2]}};
+const vidFor=n=>{const d=dbGet(n);if(d&&d.v)return{id:d.v,by:d.b};const k=key(n),m=VIDS.find(([r])=>r.test(k));return m?{id:m[1],by:m[2]}:null};
+/* ---------- Tauschen / Hinzufügen: Auswahlfenster mit Muskelgruppen ----------
+   m: plan (Plan-Übung tauschen), add (zum Plan hinzufügen), draft (heute tauschen + im Plan merken), dadd (heute hinzufügen) */
+let SW=null;
+const G2K={'Brust':'brust','Rücken':'ruecken','Seitliche Schulter':'schulter','Hintere Schulter':'schulter','Bizeps':'bizeps','Trizeps':'trizeps','Quadrizeps':'beine','Beinbeuger':'beine','Gesäß':'beine','Waden':'beine','Bauch':'bauch','Unterer Rücken':'ruecken'};
+const mkPlanEx=(d,sets)=>({name:d.n,eq:d.e,sets:sets||3,reps:d.r,w:'',...(d.u?{u:'s'}:{})});
+function swGuess(n){if(!n)return SW&&SW.g||'brust';const d=dbGet(n);if(d)return G2B[d.g[0]];if(/rudern|row/.test(key(n)))return'ruecken';const c=cls(n);return G2K[c.p[0]]||'brust'}
+function swOpen(ctx){const cur=ctx.m==='plan'?S.plans[ctx.p].ex[ctx.x].name:ctx.m==='draft'?S.draft.ex[ctx.i].name:'';
+  SW={...ctx,cur,g:swGuess(cur),q:'',o:''};let el=$('#sheet');if(!el){el=document.createElement('div');el.id='sheet';document.body.appendChild(el)}
+  el.hidden=false;document.body.classList.add('noscroll');swRender()}
+function swClose(){SW=null;const el=$('#sheet');if(el){el.hidden=true;el.innerHTML=''}document.body.classList.remove('noscroll')}
+function swItems(){const q=key(SW.q);return q?DB.filter(d=>key(d.n+' '+d.e).includes(q)):DB.filter(d=>d.g.some(x=>G2B[x]===SW.g))}
+function swRow(d){const open=SW.o===d.n,cur=key(d.n)===key(SW.cur),U=d.u?'Sek.':'Wdh',ps=d.ps||restFor({name:d.n,reps:d.r});
+  const done=SW.m==='draft'&&S.draft.ex[SW.i].sets.some(s=>s.d);
+  return `<div class="swi${cur?' swcur':''}"><button class="swrow" data-sw="o" data-n="${h(d.n)}" aria-expanded="${open}"><b>${h(d.n)}${cur?' <em class="jc">aktuell</em>':''}${d.j===0?' <em class="j0">gelenkschonend</em>':d.j===2?' <em class="j2">Technik anspruchsvoll</em>':''}</b>
+  <span>${h(d.e)} · ${h(rTxt(d.r))} ${U} · Pause ${mmss(ps)}</span><span>${h(d.w||'')}</span></button>
+  ${open?`<div class="det">${howto(d.n)}${cur?'':`<button class="pri full" data-sw="pick" data-n="${h(d.n)}">${SW.m==='add'||SW.m==='dadd'?'Diese Übung hinzufügen':done?'Nehmen (erledigte Sätze dieser Übung werden verworfen)':'Diese Übung nehmen'}</button>`}</div>`:''}</div>`}
+function swRenderList(){const L=$('#swlist');if(!L)return;const it=swItems();
+  L.innerHTML=(it.length?it.map(swRow).join(''):`<p class="mut">Nichts gefunden.</p>`)+((SW.m==='add'||SW.m==='dadd')?`<button class="ghost full" data-sw="empty" style="margin-top:10px">Leere Übung selbst eintragen</button>`:'');figInit()}
+function swRender(){const g=BIG.find(x=>x[0]===SW.g),add=SW.m==='add'||SW.m==='dadd';
+  $('#sheet').innerHTML=`<div class="swbox" role="dialog" aria-modal="true" aria-label="${add?'Übung hinzufügen':'Übung tauschen'}"><div class="swhead"><div class="t"><h3>${add?'Übung hinzufügen':'Übung tauschen'}</h3><button class="mini" data-sw="x" aria-label="Schließen">✕</button></div>
+  ${SW.cur?`<p class="swinfo">Aktuell: <b>${h(SW.cur)}</b> – dein Verlauf dazu bleibt erhalten.</p>`:''}
+  <input id="swq" type="search" placeholder="Übung suchen …" value="${h(SW.q)}" aria-label="Übung suchen" style="margin-top:8px">
+  <div class="swchips">${BIG.map(([k,l])=>`<button class="${k===SW.g&&!SW.q?'on':''}" data-sw="g" data-g="${k}">${h(l)}</button>`).join('')}</div>
+  ${g&&!SW.q?`<p class="swinfo">${h(g[2])}</p>`:''}</div><div class="swlist" id="swlist"></div></div>`;
+  swRenderList();const on=$('#sheet .swchips .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}
+function swPick(n){const d=dbGet(n);if(!d)return;const m=SW.m;let msg='';
+  if(m==='plan'){const pl=S.plans[SW.p],old=pl.ex[SW.x];pl.ex[SW.x]=mkPlanEx(d,num(old.sets)||3);savePlans();msg=`Getauscht: ${old.name||'–'} → ${d.n}`}
+  else if(m==='add'){S.plans[SW.p].ex.push(mkPlanEx(d,3));savePlans();msg=`${d.n} hinzugefügt.`}
+  else if(m==='draft'){const dr=S.draft,old=dr.ex[SW.i];dr.ex[SW.i]=draftEx(mkPlanEx(d,old.ts||old.sets.length||3));
+    const pl=S.plans.find(q=>key(q.name)===key(dr.plan)),j=pl?pl.ex.findIndex(e=>key(e.name)===key(old.name)):-1;
+    if(j>=0){pl.ex[j]=mkPlanEx(d,num(pl.ex[j].sets)||3);savePlans()}saveDraft();msg=j>=0?`Getauscht – auch im Plan „${pl.name}“ gespeichert.`:'Getauscht.'}
+  else if(m==='dadd'){S.draft.ex.push(draftEx(mkPlanEx(d,3)));saveDraft();msg=`${d.n} hinzugefügt (nur heute).`}
+  swClose();render();flash(msg)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-sw]');if(!b||!SW)return;const a=b.dataset.sw;
+  if(a==='x'){swClose();return}
+  if(a==='g'){SW.g=b.dataset.g;SW.q='';SW.o='';swRender();return}
+  if(a==='o'){SW.o=SW.o===b.dataset.n?'':b.dataset.n;swRenderList();const r=[...document.querySelectorAll('#swlist .swrow')].find(x=>x.dataset.n===SW.o);if(r)r.scrollIntoView({block:'nearest'});return}
+  if(a==='pick'){swPick(b.dataset.n);return}
+  if(a==='empty'){const m=SW.m,p=SW.p;swClose();if(m==='add'){S.plans[p].ex.push({name:'',sets:3,reps:10,w:''});savePlans();render();const ins=document.querySelectorAll(`[data-f=xname][data-p="${p}"]`);ins[ins.length-1].focus()}
+    else{S.draft.ex.push({name:'',tr:0,ts:3,sets:[{w:'',r:'',d:false}]});saveDraft();render();const ins=document.querySelectorAll('[data-f=exname]');ins[ins.length-1].focus()}}});
+document.addEventListener('click',ev=>{if(SW&&ev.target.id==='sheet')swClose()});
+document.addEventListener('input',ev=>{if(ev.target.id==='swq'&&SW){SW.q=ev.target.value;SW.o='';const c=$('#sheet .swchips');if(c)c.querySelectorAll('button').forEach(b=>b.classList.toggle('on',!SW.q&&b.dataset.g===SW.g));swRenderList()}});
+function vidPoster(n,v){return `<button class="vposter" data-vid="${h(v.id)}" data-n="${h(n)}" style="background-image:url('https://i.ytimg.com/vi/${h(v.id)}/hqdefault.jpg')" aria-label="Technik-Video abspielen: ${h(n)}"><span>▶</span><small>Video</small></button>`}
+function vidOpen(b){const box=b.closest('.howto'),id=b.dataset.vid,p=new URLSearchParams({autoplay:1,playsinline:1,rel:0,modestbranding:1,loop:1,playlist:id});
+  box.classList.add('vopen');b.outerHTML=`<div class="vplayer"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${p}" title="Technik-Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button class="ghost mini2 vclose" data-vclose="1">Video schließen</button></div>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-vid],[data-vclose]');if(!b)return;ev.stopPropagation();
+  if(b.dataset.vid){vidOpen(b);return}
+  const box=b.closest('.howto'),n=box&&box.dataset.n;if(box&&n){const t=document.createElement('div');t.innerHTML=howto(n);box.replaceWith(t.firstElementChild);figInit()}},true);
+function howto(n){const k=figKey(n),im=imgFor(n),db=dbGet(n),c=(db&&db.t)||CUES[k],v=vidFor(n);
+  if(v&&navigator.onLine)return `<div class="howto" data-n="${h(n)}">${vidPoster(n,v)}<div>${c?`<ol class="cues">${c.map(x=>`<li>${h(x)}</li>`).join('')}</ol>`:''}<p class="vby">Video: ${h(v.by)} · YouTube</p></div></div>`;
+  if(!k&&!im)return `<div class="howto none"><label class="ghost mini2 filebtn">Bild hinzufügen<input type="file" accept="image/*" data-img="${h(n)}" hidden></label></div>`;
   return `<div class="howto">${im?`<img class="ownimg" src="${h(im)}" alt="Eigenes Bild: ${h(n)}">`:figSvg(k)}<div>${c?`<ol class="cues">${c.map(x=>`<li>${h(x)}</li>`).join('')}</ol>`:''}
   <div class="row" style="margin-top:4px">${im?`<button class="ghost mini2" data-a="imgDel" data-n="${h(n)}">Eigenes Bild entfernen</button>`:`<label class="ghost mini2 filebtn">Eigenes Foto<input type="file" accept="image/*" data-img="${h(n)}" hidden></label>`}</div></div></div>`}
 async function addImg(n,file){try{const bmp=await createImageBitmap(file),sc=Math.min(1,360/Math.max(bmp.width,bmp.height)),cv=document.createElement('canvas');cv.width=Math.round(bmp.width*sc);cv.height=Math.round(bmp.height*sc);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
@@ -402,9 +658,10 @@ function vTrain(){
   <div class="wrap">${S.workouts.length>=3&&Date.now()-lastBk()>14*864e5?`<section class="card bkr"><b>Zeit für eine Sicherung</b><p class="mut" style="margin:4px 0 8px">${lastBk()?'Letzte Sicherung vor '+Math.floor((Date.now()-lastBk())/864e5)+' Tagen.':'Du hast noch nie gesichert.'} Deine Trainings liegen nur auf diesem Handy.</p><button class="pri" data-a="share">Jetzt sichern</button></section>`:''}<h2>Training starten</h2>
   ${S.plans.length?(()=>{const nx=nextIdx(),pb=(p,i,nxt)=>`<button class="plan${nxt?' next':''}" data-a="start" data-i="${i}">${nxt?'<i>Als Nächstes</i>':''}<b>${h(p.name||'Plan')}</b><span>${p.ex.length} Übungen · ${h(p.ex.map(x=>x.name).filter(Boolean).join(', ')||'noch leer')}</span></button>`,oth=S.plans.map((p,i)=>i===nx?'':pb(p,i,false)).join('');
     return `${last?`<p class="lastdone"><span class="mut">Zuletzt trainiert</span><br><b>${h(last.plan||'Training')}</b> – ${h(dshort(last.t))}</p>`:''}${pb(S.plans[nx],nx,true)}${oth?`<details class="other"><summary>anderen Tag wählen</summary>${oth}</details>`:''}`})():
-  `<div class="card empty"><h3>Noch kein Plan</h3><p class="mut">Starte mit dem Split (Brust + Rücken + Bauch, Beine + Bauch, Schultern + Arme) – oder lege eigene Pläne an.</p><div class="row" style="justify-content:center"><button class="pri" data-a="tpl" data-v="split" data-m="add">Split 3×/Woche einfügen</button><button class="ghost" data-a="newPlan">Eigenen Plan anlegen</button></div></div>`}
-  ${S.plans.length&&splitMissing()&&!pref['splitNo'+SPLIT_V]?`<section class="card newsplit"><b>${oldSplit()?'Dein Split wurde angepasst':'Neu: Split 3×/Woche'}</b><p class="mut" style="margin:4px 0 8px">Tag 1 Brust + Rücken + Bauch · Tag 2 Beine + Bauch · Tag 3 Schultern + Arme. Neu an Tag 2: Bulgarische Kniebeugen statt Kniebeugen mit der Langhantel. Dein Verlauf bleibt erhalten${oldSplit()?' – eigene Änderungen an den Tag-Plänen werden ersetzt':''}.</p><div class="row"><button class="pri" data-a="tpl" data-v="split" data-m="replace">${oldSplit()?'Übernehmen':'Auf Split umstellen'}</button>${oldSplit()?'':'<button class="ghost" data-a="tpl" data-v="split" data-m="add">Zusätzlich einfügen</button>'}<button class="ghost" data-a="splitNo">Nein danke</button></div></section>`:''}
-  <button class="ghost full" data-a="startFree" style="margin-top:6px">Freies Training ohne Plan</button></div>`;
+  `<div class="card empty"><h3>Noch kein Plan</h3><p class="mut">Pläne legst du im Reiter „Pläne“ an – danach startest du hier mit einem Tipp.</p><div class="row" style="justify-content:center"><button class="pri" data-a="nav" data-v="plans">Zu den Plänen</button></div></div>`}</div>`;
+}
+/* Hinweis auf eine neue Split-Version – steht im Reiter Pläne, weil er Pläne verändert */
+function splitBanner(){return `${S.plans.length&&splitMissing()&&!pref['splitNo'+SPLIT_V]?`<section class="card newsplit"><b>${oldSplit()?'Dein Split wurde angepasst':'Neu: Split 3×/Woche'}</b><p class="mut" style="margin:4px 0 8px">Tag 1 Brust + Rücken + Bauch · Tag 2 Beine + Bauch · Tag 3 Schultern + Arme. Neu an Tag 2: Bulgarische Kniebeugen statt Kniebeugen mit der Langhantel. Dein Verlauf bleibt erhalten${oldSplit()?' – eigene Änderungen an den Tag-Plänen werden ersetzt':''}.</p><div class="row"><button class="pri" data-a="tpl" data-v="split" data-m="replace">${oldSplit()?'Übernehmen':'Auf Split umstellen'}</button>${oldSplit()?'':'<button class="ghost" data-a="tpl" data-v="split" data-m="add">Zusätzlich einfügen</button>'}<button class="ghost" data-a="splitNo">Nein danke</button></div></section>`:''}`;
 }
 /* Mindest-Sätze pro Woche, ab denen die App nicht mehr mahnt (ideal 10–20); kleine Muskeln bekommen viel indirekte Arbeit */
 const SMALL=new Set(['Bauch','Waden','Hintere Schulter','Seitliche Schulter','Bizeps','Trizeps','Gesäß','Unterer Rücken']);
@@ -447,7 +704,7 @@ function vSession(){
   <ul class="tips">${F.T.map(x=>`<li>${h(x.t)}${x.i!=null?` <button class="ghost mini2" data-a="addSet" data-i="${x.i}">+1 Satz</button>`:''}${x.light?` <button class="ghost mini2" data-a="light">Heute leichter</button>`:''}</li>`).join('')}<li><b>Technik vor Gewicht:</b> kontrolliert ablassen (2–3 s), kein Schwung, nur so weit bewegen, wie es schmerzfrei geht.</li><li>Am Satzende sollten noch etwa 2 Wdh drin sein – nicht bis zum Versagen. Tippe nach jedem Satz kurz an, wie viel noch gegangen wäre; daraus plant die App das nächste Training.</li></ul></section>
   ${d.ex.map((e,i)=>{const L=lastOf(e.name),rs=restFor(e),H=hist(e.name);
   const best=H.length?Math.max(...H.map(x=>topW(x.e))):0,first=H.length?topW(H[H.length-1].e):0;
-  return `<article class="card"><div class="exh"><input list="exlist" data-f="exname" data-i="${i}" value="${h(e.name)}" placeholder="Übungsname" aria-label="Übungsname"><button class="mini dang" data-a="rmEx" data-i="${i}" data-confirm="Weg?" aria-label="Übung entfernen">×</button></div>
+  return `<article class="card"><h3 class="exn">${h(e.name||'Übung')}</h3>
   ${e.eq||e.rg?`<p class="eq">${h([e.eq,e.rg?'Bereich: '+e.rg+' '+UN(e):''].filter(Boolean).join(' · '))} · Pause ${mmss(rs)}</p>`:''}
   ${e.name?howto(e.name):''}
   ${e.trs?`<p class="goal">Heute: ${e.ts} × ${h(e.trs.every(v=>v===e.trs[0])?e.trs[0]:e.trs.join('/'))} ${UN(e)}${e.tw?' · '+fmt(e.tw)+' kg':''}</p>`:''}
@@ -459,14 +716,15 @@ function vSession(){
   ${live(e)}
   <div class="row"><button class="ghost" data-a="addSet" data-i="${i}">+ Satz</button>${e.sets.length>1?`<button class="ghost" data-a="rmSet" data-i="${i}">− Satz</button>`:''}</div>
   ${e.sets.some(s=>s.d)?`<div class="rir"><span>Letzter Satz: Wie viel ${isSec(e)?'Zeit':'Wdh'} wäre noch gegangen? Daraus plant die App das nächste Mal.</span>${(isSec(e)?[[3,'Leicht','15+ Sek. übrig'],[1.5,'Passend','5–10 Sek. übrig'],[0,'Am Limit','0 Sek. übrig']]:[[3,'Leicht','3+ Wdh übrig'],[1.5,'Passend','1–2 Wdh übrig'],[0,'Am Limit','0 Wdh übrig']]).map(([v,l,s])=>`<button data-a="rir" data-i="${i}" data-v="${v}" aria-pressed="${e.rir===v}">${l}<small>${s}</small></button>`).join('')}<button class="techb" data-a="tech" data-i="${i}" aria-pressed="${!!e.tech}">Technik unsauber oder Gelenk zwickt</button></div>`:''}</article>`}).join('')}
-  <button class="ghost full" data-a="addEx">+ Übung hinzufügen</button>
   <div class="row"><label class="mut" for="restSel">Pausen</label><select id="restSel" data-f="rest" style="width:auto">${[0,60,90,120,150,180,240].map(s=>`<option value="${s}"${s==pref.rest?' selected':''}>${s?mmss(s)+' min fest':'Automatisch je Übung'}</option>`).join('')}</select></div>
   <div class="row"><button class="dang" data-a="cancel" data-confirm="Wirklich verwerfen?">Training verwerfen</button></div></div>`;
 }
+/* Aus einer Plan-Übung die Übung fürs heutige Training bauen (mit Vorschlag aus dem Verlauf) */
+function draftEx(x){const R=recForU(x),sets=[];
+  for(let j=0;j<R.n;j++)sets.push({w:R.w||R.kind!=='start'?fmt(R.w):'',r:String(R.rs[j]??''),d:false});
+  return{name:x.name,eq:x.eq||'',...(isSec(x)?{u:'s'}:{}),rg:rTxt(x.reps),tr:R.lo,th:R.hi,ts:R.n,note:R.note,kind:R.kind,tw:R.w,trs:R.rs.map(v=>v===''?'':+v),sets}}
 function startPlan(p){
-  S.draft={id:nid(),plan:p?p.name||'Training':'Freies Training',note:p&&p.note||'',start:Date.now(),ex:p?p.ex.filter(x=>x.name).map(x=>{const R=recForU(x),sets=[];
-    for(let j=0;j<R.n;j++)sets.push({w:R.w||R.kind!=='start'?fmt(R.w):'',r:String(R.rs[j]??''),d:false});
-    return{name:x.name,eq:x.eq||'',...(isSec(x)?{u:'s'}:{}),rg:rTxt(x.reps),tr:R.lo,th:R.hi,ts:R.n,note:R.note,kind:R.kind,tw:R.w,trs:R.rs.map(v=>v===''?'':+v),sets}}):[]};
+  S.draft={id:nid(),plan:p?p.name||'Training':'Freies Training',note:p&&p.note||'',start:Date.now(),ex:p?p.ex.filter(x=>x.name).map(draftEx):[]};
   if(!S.draft.ex.length)S.draft.ex.push({name:'',tr:0,ts:3,sets:[{w:'',r:'',d:false}]});
   saveDraft();render();scrollTo(0,0);
 }
@@ -501,9 +759,10 @@ function vDone(){
 
 /* ---------- Pläne ---------- */
 function vPlans(){
-  return `<div class="wrap"><h2>Deine Pläne</h2>
+  return `<div class="wrap"><h2>Deine Pläne</h2>${splitBanner()}
+  <p class="mut" style="margin:0 0 6px">Hier stellst du deine Pläne zusammen – mit „⇄ Tauschen“ oder „+ Übung“ aus über 100 Übungen. Im Reiter Training startest du sie nur noch.</p>
   ${S.plans.map((p,pi)=>`<section class="card"><input data-f="pname" data-p="${pi}" value="${h(p.name)}" placeholder="Name, z. B. Push-Tag" aria-label="Planname" style="font:600 22px 'Barlow Condensed',sans-serif">
-  ${p.ex.map((x,xi)=>`<div class="pex"><div class="nm"><input list="exlist" data-f="xname" data-p="${pi}" data-x="${xi}" value="${h(x.name)}" placeholder="Übung" aria-label="Übung"><button class="mini dang" data-a="rmX" data-p="${pi}" data-x="${xi}" aria-label="Übung entfernen">×</button></div>
+  ${p.ex.map((x,xi)=>`<div class="pex"><div class="nm"><input list="exlist" data-f="xname" data-p="${pi}" data-x="${xi}" value="${h(x.name)}" placeholder="Übung" aria-label="Übung"><button class="mini swapb" data-a="swap" data-m="plan" data-p="${pi}" data-x="${xi}" aria-label="Übung tauschen">⇄ Tauschen</button><button class="mini dang" data-a="rmX" data-p="${pi}" data-x="${xi}" aria-label="Übung entfernen">×</button></div>
   <label class="ge">Gerät<input data-f="xe" data-p="${pi}" data-x="${xi}" value="${h(x.eq)}" placeholder="z. B. Kurzhanteln"></label><div class="mv"><button class="mini" data-a="mv" data-p="${pi}" data-x="${xi}" data-v="-1" aria-label="Nach oben">↑</button><button class="mini" data-a="mv" data-p="${pi}" data-x="${xi}" data-v="1" aria-label="Nach unten">↓</button></div><label>Sätze<input inputmode="numeric" data-f="xs" data-p="${pi}" data-x="${xi}" value="${h(x.sets)}"></label><label>Wdh<input placeholder="8-10" data-f="xr" data-p="${pi}" data-x="${xi}" value="${h(x.reps)}"></label><label>Start-kg<input inputmode="decimal" data-f="xw" data-p="${pi}" data-x="${xi}" value="${h(x.w)}"></label></div>`).join('')}
   <div class="row"><button class="ghost" data-a="addX" data-p="${pi}">+ Übung</button><button class="pri" data-a="start" data-i="${pi}">Starten</button><button class="dang" data-a="rmPlan" data-p="${pi}" data-confirm="Plan löschen?">Löschen</button></div></section>`).join('')}
   <button class="pri full" data-a="newPlan">+ Neuer Plan</button>
@@ -525,10 +784,26 @@ function vPlans(){
 }
 
 /* ---------- Verlauf ---------- */
+/* ---------- Kalender: Krafttraining kommt automatisch aus deinen gespeicherten Trainings ---------- */
+const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+let cal={y:new Date().getFullYear(),m:new Date().getMonth(),sel:dkey(new Date())};
+function vCal(){const first=new Date(cal.y,cal.m,1),off=(first.getDay()+6)%7,dim=new Date(cal.y,cal.m+1,0).getDate(),today=dkey(new Date());
+  const kraft={};S.workouts.forEach(w=>{const k=dkey(new Date(w.t));(kraft[k]=kraft[k]||[]).push(w)});
+  const mk=`${cal.y}-${String(cal.m+1).padStart(2,'0')}`,nK=Object.keys(kraft).filter(k=>k.startsWith(mk)).length;
+  let cells='';for(let i=0;i<off;i++)cells+='<span></span>';
+  for(let d=1;d<=dim;d++){const k=`${mk}-${String(d).padStart(2,'0')}`,K=!!kraft[k],fut=k>today;
+    cells+=`<button class="cd${K?' k':''}${k===today?' t':''}${k===cal.sel?' s':''}" data-a="calD" data-d="${k}"${fut?' disabled':''} aria-label="${d}.${K?' Krafttraining':''}">${d}<i>${K?'<em class="dk"></em>':''}</i></button>`}
+  const sk=kraft[cal.sel]||[],sd=new Date(cal.sel+'T12:00');
+  return `<section class="card cal"><div class="calh"><button class="mini" data-a="calM" data-v="-1" aria-label="Vormonat">‹</button><b>${first.toLocaleDateString('de-DE',{month:'long',year:'numeric'})}</b><button class="mini" data-a="calM" data-v="1" aria-label="Nächster Monat">›</button></div>
+  <div class="calg">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<small>${x}</small>`).join('')}${cells}</div>
+  <p class="calleg"><span><em class="dk"></em> Krafttraining in diesem Monat: ${nK}×</span></p>
+  <div class="calsel"><b>${sd.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</b>
+  <span class="mut">${sk.length?'Krafttraining: '+h(sk.map(w=>w.plan).join(', ')):'Kein Krafttraining'}</span></div></section>`}
 function vHist(){
-  if(!S.workouts.length)return `<div class="wrap"><h2>Verlauf</h2><div class="card empty"><h3>Noch keine Trainings</h3><p class="mut">Nach deinem ersten gespeicherten Training siehst du hier jede Einheit mit allen Sätzen.</p></div></div>`;
+  const cal0=`<div class="wrap"><h2>Verlauf</h2>${vCal()}`;
+  if(!S.workouts.length)return cal0+`<div class="card empty"><h3>Noch keine Trainings</h3><p class="mut">Nach deinem ersten gespeicherten Training siehst du hier jede Einheit mit allen Sätzen.</p></div></div>`;
   const tot=S.workouts.length;
-  return `<div class="wrap"><h2>Verlauf</h2><p style="margin:0 0 8px"><b>${tot} ${tot===1?'Training':'Trainings'} absolviert</b></p>${S.workouts.slice(0,200).map((w,i)=>[w,i]).reverse().map(([w,i])=>{const vol=w.ex.reduce((a,e)=>a+e.sets.reduce((b,s)=>b+s.w*s.r,0),0),min=w.end?Math.round((w.end-w.t)/60000):0;
+  return `${cal0}<p style="margin:14px 0 8px"><b>${tot} ${tot===1?'Krafttraining':'Krafttrainings'} absolviert</b></p>${S.workouts.slice(0,200).map((w,i)=>[w,i]).reverse().map(([w,i])=>{const vol=w.ex.reduce((a,e)=>a+e.sets.reduce((b,s)=>b+s.w*s.r,0),0),min=w.end?Math.round((w.end-w.t)/60000):0;
   return `<article class="card"><div class="h"><b>Training ${tot-i} · ${h(w.plan)}</b><span class="mut">${h(dshort(w.t))}${min?' · '+min+' min':''} · ${fmt(vol)} kg bewegt</span></div>
   <ul class="wl">${w.ex.map(e=>`<li>${h(e.name)} <em>${h(setsTxt(e.sets))}</em></li>`).join('')}</ul>
   <div class="row"><button class="dang" data-a="rmW" data-id="${h(w.id)}" data-confirm="Wirklich löschen?">Löschen</button></div></article>`}).join('')}</div>`;
@@ -703,7 +978,7 @@ document.addEventListener('click',ev=>{
     case 'chk':{const s=d.ex[i].sets[b.dataset.j];s.d=!s.d;if(s.d){unlock();rest.end=Date.now()+restFor(d.ex[i])*1000}saveDraft();render();break}
     case 'addSet':{const ss=d.ex[i].sets,l=ss[ss.length-1];ss.push({w:l?l.w:'',r:l?l.r:'',d:false});saveDraft();render();break}
     case 'rmSet':d.ex[i].sets.pop();saveDraft();render();break;
-    case 'addEx':d.ex.push({name:'',tr:0,ts:3,sets:[{w:'',r:'',d:false}]});saveDraft();render();{const ins=document.querySelectorAll('[data-f=exname]');ins[ins.length-1].focus()}break;
+    case 'addEx':swOpen({m:'dadd'});break;
     case 'rmEx':d.ex.splice(i,1);saveDraft();render();break;
     case 'finish':finish();break;
     case 'cancel':gone.add(d.id);S.draft=null;clearTimeout(dt);rest.end=0;saveLocal();put('draft',null);render();break;
@@ -719,14 +994,16 @@ document.addEventListener('click',ev=>{
       if(e.kind==='up'){const L=lastOf(e.name);if(L){const W=topW(L.e);e.sets.forEach(s=>{if(!s.d)s.w=fmt(W)});e.tw=W;e.note='Heute leichter: Gewicht wie letztes Mal, nicht steigern.';e.kind='hold'}}});
       saveDraft();render();flash('Heute leichter: je Übung 1 Satz weniger, keine Steigerung.');break;
     case 'reset':S.workouts.forEach(w=>put('w-'+w.id,null));if(S.draft)gone.add(S.draft.id);put('draft',null);clearTimeout(dt);clearTimeout(pt);
-      S={plans:freshPlans(),workouts:[],draft:null,body:[]};saveLocal();put('plans',{list:S.plans});rest.end=0;view='train';render();scrollTo(0,0);flash('Alles gelöscht – Split-Plan neu angelegt.');break;
+      S={plans:freshPlans(),workouts:[],draft:null,body:[],img:{}};saveLocal();put('plans',{list:S.plans});rest.end=0;view='train';render();scrollTo(0,0);flash('Alles gelöscht – Split-Plan neu angelegt.');break;
     case 'tech':d.ex[i].tech=!d.ex[i].tech;saveDraft();render();break;
     case 'rir':{const v=+b.dataset.v;d.ex[i].rir=d.ex[i].rir===v?null:v;saveDraft();render();break}
     case 'srir':{const v=+b.dataset.v,s=d.ex[i].sets[b.dataset.j];s.rir=s.rir===v?null:v;saveDraft();render();break}
     case 'sample':S.plans.push({id:nid(),name:'Beispiel: Ganzkörper',ex:[['Kniebeuge',3,8,40],['Bankdrücken',3,10,40],['Rudern am Kabel',3,10,35],['Schulterdrücken',3,10,12],['Beinbeuger',3,12,25]].map(([name,sets,reps,w])=>({name,sets,reps,w}))});savePlans();render();flash('Beispielplan angelegt – unter „Pläne“ anpassen.');break;
-    case 'addX':S.plans[p].ex.push({name:'',sets:3,reps:10,w:''});savePlans();render();{const ins=document.querySelectorAll(`[data-f=xname][data-p="${p}"]`);ins[ins.length-1].focus()}break;
+    case 'addX':swOpen({m:'add',p});break;
+    case 'swap':{const m=b.dataset.m;swOpen(m==='plan'?{m,p,x}:m==='draft'?{m,i}:{m});break}
     case 'rmX':S.plans[p].ex.splice(x,1);savePlans();render();break;
-    case 'mv':{const e=S.plans[p].ex,y=x+ +b.dataset.v;if(y<0||y>=e.length)break;[e[x],e[y]]=[e[y],e[x]];savePlans();render();break}
+    case 'calM':{const dt2=new Date(cal.y,cal.m+ +b.dataset.v,1);cal.y=dt2.getFullYear();cal.m=dt2.getMonth();render();break}
+    case 'calD':cal.sel=b.dataset.d;render();break;    case 'mv':{const e=S.plans[p].ex,y=x+ +b.dataset.v;if(y<0||y>=e.length)break;[e[x],e[y]]=[e[y],e[x]];savePlans();render();break}
     case 'rmPlan':S.plans.splice(p,1);savePlans();render();break;
     case 'rmW':S.workouts=S.workouts.filter(w=>w.id!==b.dataset.id);saveLocal();put('w-'+b.dataset.id,null);render();break;
     case 'met':prog.m=b.dataset.v;render();break;
@@ -769,7 +1046,7 @@ function importTxt(txt){
     ex:w.ex.map(e=>({name:String(e.name||'Übung'),...(e.rir!=null?{rir:num(e.rir)}:{}),...(e.tech?{tech:true}:{}),...(e.u==='s'?{u:'s'}:{}),sets:(e.sets||[]).map(s=>({w:num(s.w),r:num(s.r),...(s.rir!=null?{rir:num(s.rir)}:{})}))}))});n++}});
   if(o.img&&typeof o.img==='object'){S.img=S.img||{};Object.entries(o.img).forEach(([k,v])=>{if(typeof v==='string'&&v.startsWith('data:image/')&&!S.img[k])S.img[k]=v})}
   if(Array.isArray(o.body)){const bt=new Set(S.body.map(x=>x.t));o.body.forEach(x=>{if(x&&+x.t&&!bt.has(+x.t)){const e={t:+x.t};Object.keys(BODY).forEach(k=>{if(num(x[k])>0)e[k]=num(x[k])});S.body.push(e)}});S.body.sort((a,b)=>a.t-b.t)}
-  o.plans.forEach(p=>{if(p&&p.id&&Array.isArray(p.ex)&&!pids.has(p.id)&&!pn.has(key(p.name)))S.plans.push({id:String(p.id),name:String(p.name||''),...(p.note?{note:String(p.note)}:{}),ex:p.ex.map(x=>({name:String(x.name||''),eq:String(x.eq||''),sets:x.sets??'',reps:x.reps??'',w:x.w??''}))})});
+  o.plans.forEach(p=>{if(p&&p.id&&Array.isArray(p.ex)&&!pids.has(p.id)&&!pn.has(key(p.name)))S.plans.push({id:String(p.id),name:String(p.name||''),...(p.note?{note:String(p.note)}:{}),ex:p.ex.map(x=>({name:String(x.name||''),eq:String(x.eq||''),sets:x.sets??'',reps:x.reps??'',w:x.w??'',...(x.u==='s'?{u:'s'}:{})}))})});
   sortW();savePlans();render();flash(n+' Trainings importiert.');
 }
 document.addEventListener('change',ev=>{const n=ev.target.dataset&&ev.target.dataset.img;if(n!=null&&ev.target.files&&ev.target.files[0]){addImg(n,ev.target.files[0]);ev.target.value='';}});
